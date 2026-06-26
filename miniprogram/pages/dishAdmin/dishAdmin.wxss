@@ -111,6 +111,157 @@
 }
 
 .submit-btn {
-  margin-top: 34rpx;
+  flex: 1;
   line-height: normal;
+}
+
+.form-actions {
+  margin-top: 34rpx;
+  display: flex;
+  gap: 18rpx;
+}
+
+.cancel-btn {
+  width: 190rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7b5146;
+  font-size: 28rpx;
+  line-height: normal;
+  font-weight: 800;
+  border-radius: 999rpx;
+  background: #fff0eb;
+}
+
+.dish-list-card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dark {
+  color: #a17b70;
+}
+
+.list-title {
+  margin-top: 8rpx;
+  color: #2f2623;
+  font-size: 34rpx;
+  line-height: 42rpx;
+  font-weight: 900;
+}
+
+.dish-count {
+  color: #f25561;
+  font-size: 25rpx;
+  line-height: 32rpx;
+  font-weight: 900;
+}
+
+.admin-list {
+  margin-top: 22rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.admin-item {
+  min-height: 136rpx;
+  padding: 16rpx;
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  border-radius: 24rpx;
+  background: #fff8f5;
+}
+
+.admin-img {
+  width: 104rpx;
+  height: 104rpx;
+  flex: 0 0 auto;
+  border-radius: 20rpx;
+  background: #f5ebe7;
+}
+
+.admin-info {
+  min-width: 0;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #2f2623;
+  font-size: 29rpx;
+  line-height: 38rpx;
+  font-weight: 900;
+}
+
+.admin-meta {
+  display: block;
+  margin-top: 8rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #9a8179;
+  font-size: 23rpx;
+  line-height: 30rpx;
+  font-weight: 700;
+}
+
+.admin-actions {
+  margin-top: 14rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.edit-btn,
+.delete-btn {
+  width: 128rpx;
+  height: 52rpx;
+  min-width: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-size: 23rpx;
+  line-height: normal;
+  font-weight: 900;
+  border-radius: 999rpx;
+}
+
+.edit-btn {
+  color: #ffffff;
+  background: #2f2623;
+}
+
+.delete-btn {
+  color: #f25561;
+  background: #ffece8;
+}
+
+.mini-empty {
+  margin-top: 26rpx;
+  color: #a2948d;
+  font-size: 26rpx;
+  line-height: 36rpx;
+  text-align: center;
 }

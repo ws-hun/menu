@@ -1,12 +1,13 @@
 <view class="page forbidden-page">
   <view class="forbidden-card glass-card">
     <view class="lock">!</view>
-    <view class="title">这里是两个人的小饭桌</view>
-    <view class="desc">当前微信账号不在白名单中。请把你的 openid 发给管理员，加入 users 集合后再进入。</view>
+    <view class="title">当前登录信息</view>
+    <view class="desc">这里显示当前微信账号的 openid。体验版不再拦截访问，看到这个页面时可以直接返回重新进入。</view>
     <view class="openid-box">
       <text class="label">当前 openid</text>
-      <text class="openid">{{openid || "读取中..."}}</text>
+      <text class="openid" selectable="{{true}}">{{openid || "读取中..."}}</text>
     </view>
+    <button class="copy-btn" bindtap="copyOpenid">复制 openid</button>
     <button class="primary-btn" bindtap="retry">重新检查</button>
   </view>
 </view>

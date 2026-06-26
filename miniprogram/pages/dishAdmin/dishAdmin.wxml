@@ -2,7 +2,7 @@
   <view class="hero-card glass-card">
     <view>
       <text class="kicker">Dish Studio</text>
-      <view class="title">添加一道想一起吃的菜</view>
+      <view class="title">{{editingId ? '编辑这道菜' : '添加一道想一起吃的菜'}}</view>
     </view>
   </view>
 
@@ -38,8 +38,39 @@
       </picker>
     </view>
 
-    <button class="primary-btn submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitDish">
-      保存到菜单
-    </button>
+    <view class="form-actions">
+      <button wx:if="{{editingId}}" class="cancel-btn" bindtap="cancelEdit">取消编辑</button>
+      <button class="primary-btn submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitDish">
+        {{editingId ? '保存修改' : '保存到菜单'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="dish-list-card glass-card">
+    <view class="list-head">
+      <view>
+        <text class="kicker dark">Menu Library</text>
+        <view class="list-title">已添加菜品</view>
+      </view>
+      <text class="dish-count">{{dishes.length}} 道</text>
+    </view>
+
+    <view wx:if="{{dishes.length}}" class="admin-list">
+      <view wx:for="{{dishes}}" wx:key="_id" class="admin-item">
+        <image class="admin-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="admin-main">
+          <view class="admin-info">
+            <text class="admin-name">{{item.name}}</text>
+            <text class="admin-meta">{{item.category}} · ¥{{item.price}} · 权重 {{item.popularityScore || 80}}</text>
+          </view>
+          <view class="admin-actions">
+            <view class="edit-btn" data-id="{{item._id}}" bindtap="startEdit">编辑</view>
+            <view class="delete-btn" data-id="{{item._id}}" data-name="{{item.name}}" bindtap="deleteDish">删除</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="mini-empty">还没有菜品，先添加一道。</view>
   </view>
 </view>

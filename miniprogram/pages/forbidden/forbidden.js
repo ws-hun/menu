@@ -47,5 +47,18 @@ Page({
         icon: "none"
       });
     }
+  },
+
+  copyOpenid() {
+    if (!this.data.openid) {
+      wx.showToast({
+        title: "还没读取到",
+        icon: "none"
+      });
+      return;
+    }
+    wx.setClipboardData({
+      data: this.data.openid
+    });
   }
 });

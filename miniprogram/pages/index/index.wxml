@@ -18,16 +18,8 @@
 
   <view class="search-wrap glass-card">
     <text class="search-icon">⌕</text>
-    <input class="search-input" placeholder="搜索菜品、夜宵、甜点" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+    <input class="search-input" placeholder="搜索菜品、热菜、甜品" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
   </view>
-
-  <scroll-view class="category-scroll" scroll-x enable-flex>
-    <view class="category-row">
-      <view wx:for="{{categories}}" wx:key="value" class="category-chip {{activeCategory === item.value ? 'active' : ''}}" data-category="{{item.value}}" bindtap="onCategoryTap">
-        {{item.label}}
-      </view>
-    </view>
-  </scroll-view>
 
   <view class="recommend-panel glass-card">
     <view class="panel-head">
@@ -56,23 +48,31 @@
     <text class="muted">{{filteredDishes.length}} 道</text>
   </view>
 
-  <view class="dish-grid">
-    <view wx:for="{{filteredDishes}}" wx:key="_id" class="dish-card glass-card">
-      <image class="dish-image" src="{{item.image}}" mode="aspectFill" />
-      <view class="dish-body">
-        <view class="dish-meta">
-          <text class="dish-name">{{item.name}}</text>
-          <text class="dish-category">{{item.category}}</text>
-        </view>
-        <view class="dish-bottom">
-          <text class="price">¥{{item.price}}</text>
-          <view class="add-btn" data-dish="{{item}}" bindtap="addDish">+</view>
-        </view>
+  <view class="menu-board">
+    <view class="side-nav">
+      <view wx:for="{{categories}}" wx:key="value" class="side-tab {{activeCategory === item.value ? 'active' : ''}}" data-category="{{item.value}}" bindtap="onCategoryTap">
+        <text>{{item.label}}</text>
       </view>
     </view>
-  </view>
 
-  <view wx:if="{{!filteredDishes.length}}" class="empty">没有搜到，换个关键词试试。</view>
+    <view class="dish-list">
+      <view wx:for="{{filteredDishes}}" wx:key="_id" class="dish-row glass-card">
+        <image class="dish-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="dish-body">
+          <view class="dish-meta">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-category">{{item.category}}</text>
+          </view>
+          <view class="dish-bottom">
+            <text class="price">¥{{item.price}}</text>
+            <view class="add-btn" data-dish="{{item}}" bindtap="addDish">+</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!filteredDishes.length}}" class="empty menu-empty">没有搜到，换个关键词试试。</view>
+    </view>
+  </view>
 
   <view wx:if="{{floatTip.show}}" class="float-tip" style="left: {{floatTip.x}}px; top: {{floatTip.y}}px;">+1</view>
 </view>

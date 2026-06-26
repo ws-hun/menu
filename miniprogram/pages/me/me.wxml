@@ -2,7 +2,7 @@
   <view class="profile-card glass-card">
     <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
     <view class="profile-main">
-      <view class="profile-name">{{user.name || "白名单用户"}}</view>
+      <view class="profile-name">{{user.name || "体验用户"}}</view>
       <view class="role-pill">{{roleText}}</view>
     </view>
   </view>

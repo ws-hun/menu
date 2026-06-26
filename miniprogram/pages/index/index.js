@@ -6,10 +6,12 @@ Page({
     activeCategory: "all",
     categories: [
       { label: "全部", value: "all" },
-      { label: "早餐", value: "早餐" },
-      { label: "午餐", value: "午餐" },
-      { label: "晚餐", value: "晚餐" },
-      { label: "夜宵", value: "夜宵" }
+      { label: "热菜", value: "热菜" },
+      { label: "凉菜", value: "凉菜" },
+      { label: "主食", value: "主食" },
+      { label: "汤粥", value: "汤粥" },
+      { label: "小吃", value: "小吃" },
+      { label: "甜品饮品", value: "甜品饮品" }
     ],
     dishes: [],
     filteredDishes: [],
@@ -50,13 +52,14 @@ Page({
       const res = app.isDemoMode()
         ? { data: app.getDemoDishes().sort((a, b) => b.popularityScore - a.popularityScore) }
         : await wx.cloud.database().collection("dishes").orderBy("popularityScore", "desc").get();
+      const dishes = (res.data || []).map((dish) => this.normalizeDish(dish));
       this.setData({
-        dishes: res.data
+        dishes
       });
       this.applyFilter();
       if (!this.data.recommendations.length) {
         this.setData({
-          recommendations: res.data.slice(0, 3)
+          recommendations: dishes.slice(0, 3)
         });
       }
     } finally {
@@ -78,7 +81,7 @@ Page({
       const res = await wx.cloud.callFunction({
         name: "recommendFood"
       });
-      const dishes = (res.result && res.result.dishes) || [];
+      const dishes = ((res.result && res.result.dishes) || []).map((dish) => this.normalizeDish(dish));
       if (dishes.length) {
         this.setData({
           recommendations: dishes
@@ -171,5 +174,17 @@ Page({
       result.push(pool.splice(Math.max(index, 0), 1)[0]);
     }
     return result;
+  },
+
+  normalizeDish(dish) {
+    const categoryMap = {
+      早餐: "主食",
+      午餐: "主食",
+      晚餐: "热菜",
+      夜宵: "小吃"
+    };
+    return Object.assign({}, dish, {
+      category: categoryMap[dish.category] || dish.category || "热菜"
+    });
   }
 });

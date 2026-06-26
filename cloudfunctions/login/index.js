@@ -9,14 +9,24 @@ const db = cloud.database();
 exports.main = async () => {
   const wxContext = cloud.getWXContext();
   const openid = wxContext.OPENID;
-  const userRes = await db.collection("users").where({ openid }).limit(1).get();
-  const user = userRes.data[0] || null;
+  let user = null;
+
+  try {
+    const userRes = await db.collection("users").where({ openid }).limit(1).get();
+    user = userRes.data[0] || null;
+  } catch (err) {
+    user = null;
+  }
 
   return {
     openid,
     appid: wxContext.APPID,
     unionid: wxContext.UNIONID,
-    authorized: Boolean(user),
-    user
+    authorized: true,
+    user: user || {
+      openid,
+      name: "体验用户",
+      role: "guest"
+    }
   };
 };

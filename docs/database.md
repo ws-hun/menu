@@ -43,7 +43,7 @@
   "name": "番茄牛腩饭",
   "price": 36,
   "image": "/assets/dishes/beef-rice.png",
-  "category": "午餐",
+  "category": "热菜",
   "popularityScore": 96
 }
 ```
@@ -61,7 +61,7 @@
       "name": "番茄牛腩饭",
       "price": 36,
       "image": "/assets/dishes/beef-rice.png",
-      "category": "午餐",
+      "category": "热菜",
       "count": 1
     }
   ],

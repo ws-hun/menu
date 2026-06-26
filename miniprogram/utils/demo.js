@@ -1,16 +1,16 @@
 const dishes = [
-  { _id: "demo-1", name: "虾仁滑蛋吐司", price: 22, image: "/assets/dishes/shrimp-toast.png", category: "早餐", popularityScore: 88 },
-  { _id: "demo-2", name: "豆乳燕麦杯", price: 16, image: "/assets/dishes/oat-cup.png", category: "早餐", popularityScore: 72 },
-  { _id: "demo-3", name: "牛油果鸡蛋贝果", price: 28, image: "/assets/dishes/bagel.png", category: "早餐", popularityScore: 66 },
-  { _id: "demo-4", name: "番茄牛腩饭", price: 36, image: "/assets/dishes/beef-rice.png", category: "午餐", popularityScore: 96 },
-  { _id: "demo-5", name: "照烧鸡腿饭", price: 32, image: "/assets/dishes/chicken-rice.png", category: "午餐", popularityScore: 91 },
-  { _id: "demo-6", name: "鲜虾云吞面", price: 30, image: "/assets/dishes/wonton-noodle.png", category: "午餐", popularityScore: 77 },
-  { _id: "demo-7", name: "芝士牛肉汉堡", price: 42, image: "/assets/dishes/burger.png", category: "晚餐", popularityScore: 82 },
-  { _id: "demo-8", name: "蒜香黄油意面", price: 38, image: "/assets/dishes/pasta.png", category: "晚餐", popularityScore: 89 },
-  { _id: "demo-9", name: "寿喜烧双人锅", price: 88, image: "/assets/dishes/sukiyaki.png", category: "晚餐", popularityScore: 98 },
-  { _id: "demo-10", name: "脆皮炸鸡拼盘", price: 48, image: "/assets/dishes/fried-chicken.png", category: "夜宵", popularityScore: 93 },
-  { _id: "demo-11", name: "热辣小龙虾", price: 68, image: "/assets/dishes/crayfish.png", category: "夜宵", popularityScore: 85 },
-  { _id: "demo-12", name: "草莓奶油松饼", price: 26, image: "/assets/dishes/pancake.png", category: "夜宵", popularityScore: 70 }
+  { _id: "demo-1", name: "虾仁滑蛋吐司", price: 22, image: "/assets/dishes/shrimp-toast.png", category: "主食", popularityScore: 88 },
+  { _id: "demo-2", name: "豆乳燕麦杯", price: 16, image: "/assets/dishes/oat-cup.png", category: "甜品饮品", popularityScore: 72 },
+  { _id: "demo-3", name: "牛油果鸡蛋贝果", price: 28, image: "/assets/dishes/bagel.png", category: "主食", popularityScore: 66 },
+  { _id: "demo-4", name: "番茄牛腩饭", price: 36, image: "/assets/dishes/beef-rice.png", category: "主食", popularityScore: 96 },
+  { _id: "demo-5", name: "照烧鸡腿饭", price: 32, image: "/assets/dishes/chicken-rice.png", category: "主食", popularityScore: 91 },
+  { _id: "demo-6", name: "鲜虾云吞面", price: 30, image: "/assets/dishes/wonton-noodle.png", category: "主食", popularityScore: 77 },
+  { _id: "demo-7", name: "芝士牛肉汉堡", price: 42, image: "/assets/dishes/burger.png", category: "主食", popularityScore: 82 },
+  { _id: "demo-8", name: "蒜香黄油意面", price: 38, image: "/assets/dishes/pasta.png", category: "主食", popularityScore: 89 },
+  { _id: "demo-9", name: "寿喜烧双人锅", price: 88, image: "/assets/dishes/sukiyaki.png", category: "热菜", popularityScore: 98 },
+  { _id: "demo-10", name: "脆皮炸鸡拼盘", price: 48, image: "/assets/dishes/fried-chicken.png", category: "小吃", popularityScore: 93 },
+  { _id: "demo-11", name: "热辣小龙虾", price: 68, image: "/assets/dishes/crayfish.png", category: "热菜", popularityScore: 85 },
+  { _id: "demo-12", name: "草莓奶油松饼", price: 26, image: "/assets/dishes/pancake.png", category: "甜品饮品", popularityScore: 70 }
 ];
 
 function createDemoOrders() {

@@ -51,19 +51,17 @@ App({
       const openid = result.openid;
       this.globalData.openid = openid;
 
-      if (!result.authorized || !result.user) {
-        wx.reLaunch({
-          url: "/pages/forbidden/forbidden"
-        });
-        return null;
-      }
-
-      const user = result.user;
+      const user = result.user || {
+        openid,
+        name: "体验用户",
+        role: "guest"
+      };
       this.globalData.user = user;
       return user;
     } catch (err) {
-      wx.reLaunch({
-        url: "/pages/forbidden/forbidden"
+      wx.showToast({
+        title: "登录失败",
+        icon: "none"
       });
       return null;
     }
@@ -107,12 +105,6 @@ App({
       }
     });
     const result = res.result || {};
-    if (!result.authorized) {
-      wx.reLaunch({
-        url: "/pages/forbidden/forbidden"
-      });
-      return [];
-    }
     this.setCart(result.items || []);
     return this.getCart();
   },

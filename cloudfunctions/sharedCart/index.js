@@ -11,14 +11,7 @@ const CART_ID = "current";
 exports.main = async (event = {}) => {
   const wxContext = cloud.getWXContext();
   const openid = wxContext.OPENID;
-  const user = await getAuthorizedUser(openid);
-
-  if (!user) {
-    return {
-      authorized: false,
-      items: []
-    };
-  }
+  const user = await getUser(openid);
 
   const action = event.action || "get";
   if (action === "add") {
@@ -40,9 +33,21 @@ exports.main = async (event = {}) => {
   };
 };
 
-async function getAuthorizedUser(openid) {
-  const res = await db.collection("users").where({ openid }).limit(1).get();
-  return res.data[0] || null;
+async function getUser(openid) {
+  try {
+    const res = await db.collection("users").where({ openid }).limit(1).get();
+    return res.data[0] || {
+      openid,
+      name: "体验用户",
+      role: "guest"
+    };
+  } catch (err) {
+    return {
+      openid,
+      name: "体验用户",
+      role: "guest"
+    };
+  }
 }
 
 async function getCart() {

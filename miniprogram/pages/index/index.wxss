@@ -134,41 +134,6 @@
   font-size: 27rpx;
 }
 
-.category-scroll {
-  margin: 22rpx -28rpx 0;
-  white-space: nowrap;
-}
-
-.category-row {
-  display: flex;
-  gap: 14rpx;
-  padding: 0 28rpx 2rpx;
-}
-
-.category-chip {
-  flex: 0 0 auto;
-  height: 62rpx;
-  padding: 0 28rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999rpx;
-  color: #705b54;
-  font-size: 26rpx;
-  line-height: normal;
-  font-weight: 800;
-  text-align: center;
-  white-space: nowrap;
-  background: #ffffff;
-  box-shadow: 0 10rpx 22rpx rgba(113, 84, 73, 0.08);
-}
-
-.category-chip.active {
-  color: #ffffff;
-  background: #f25561;
-  box-shadow: 0 12rpx 26rpx rgba(242, 85, 97, 0.24);
-}
-
 .recommend-panel {
   margin-top: 24rpx;
   padding: 26rpx 0 26rpx;
@@ -292,29 +257,72 @@
   margin: 34rpx 2rpx 18rpx;
 }
 
-.dish-grid {
+.menu-board {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20rpx;
+  grid-template-columns: 150rpx minmax(0, 1fr);
+  align-items: start;
+  gap: 18rpx;
 }
 
-.dish-card {
+.side-nav {
+  position: sticky;
+  top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.side-tab {
+  min-height: 76rpx;
+  padding: 0 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #80665e;
+  font-size: 25rpx;
+  line-height: 32rpx;
+  font-weight: 900;
+  text-align: center;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10rpx 24rpx rgba(113, 84, 73, 0.08);
+}
+
+.side-tab.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff846f, #f25561);
+  box-shadow: 0 12rpx 26rpx rgba(242, 85, 97, 0.22);
+}
+
+.dish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  min-width: 0;
+}
+
+.dish-row {
   overflow: hidden;
+  min-height: 178rpx;
+  display: flex;
+  align-items: stretch;
   border-radius: 26rpx;
   background: #ffffff;
   box-shadow: 0 14rpx 34rpx rgba(119, 78, 65, 0.1);
 }
 
 .dish-image {
-  width: 100%;
-  height: 196rpx;
+  width: 168rpx;
+  height: 178rpx;
+  flex: 0 0 auto;
   display: block;
   background: #f5ebe7;
 }
 
 .dish-body {
-  min-height: 178rpx;
-  padding: 18rpx;
+  flex: 1;
+  min-width: 0;
+  padding: 18rpx 18rpx 16rpx;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -328,8 +336,8 @@
   display: -webkit-box;
   overflow: hidden;
   color: #2f2623;
-  font-size: 28rpx;
-  line-height: 36rpx;
+  font-size: 30rpx;
+  line-height: 38rpx;
   font-weight: 900;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -361,8 +369,8 @@
 }
 
 .add-btn {
-  width: 58rpx;
-  height: 58rpx;
+  width: 60rpx;
+  height: 60rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -374,6 +382,10 @@
   border-radius: 50%;
   background: #2f2623;
   box-shadow: 0 10rpx 20rpx rgba(47, 38, 35, 0.18);
+}
+
+.menu-empty {
+  margin-top: 40rpx;
 }
 
 .float-tip {

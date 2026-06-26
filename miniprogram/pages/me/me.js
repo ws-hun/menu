@@ -34,7 +34,7 @@ Page({
     this.setData({
       user,
       openid: app.globalData.openid,
-      roleText: user.role === "girlfriend" ? "她" : "我"
+      roleText: user.role === "girlfriend" ? "她" : user.role === "boyfriend" ? "我" : "体验"
     });
   },
 
