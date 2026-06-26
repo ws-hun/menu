@@ -1,0 +1,78 @@
+<view class="page index-page safe-bottom">
+  <view class="hero">
+    <image class="hero-bg" src="/assets/hero/hero-food.png" mode="aspectFill" />
+    <view class="hero-mask"></view>
+    <view class="hero-copy">
+      <text class="hero-kicker">Couple Menu</text>
+      <view class="hero-title">两个人的小饭桌</view>
+      <view class="hero-subtitle">今天也好好吃饭。</view>
+    </view>
+    <view class="hero-bottom">
+      <view class="hero-stat">
+        <text class="stat-value">{{filteredDishes.length}}</text>
+        <text class="stat-label">道可选</text>
+      </view>
+      <button class="hero-action" bindtap="onRandomRecommend">今天吃什么</button>
+    </view>
+  </view>
+
+  <view class="search-wrap glass-card">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="搜索菜品、夜宵、甜点" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view class="category-row">
+      <view wx:for="{{categories}}" wx:key="value" class="category-chip {{activeCategory === item.value ? 'active' : ''}}" data-category="{{item.value}}" bindtap="onCategoryTap">
+        {{item.label}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="recommend-panel glass-card">
+    <view class="panel-head">
+      <view>
+        <text class="section-title">今日推荐</text>
+        <view class="muted small">随机 + 热度权重，给纠结留一点仪式感</view>
+      </view>
+      <button class="mini-btn" bindtap="onRandomRecommend">换一组</button>
+    </view>
+    <scroll-view class="recommend-scroll" scroll-x enable-flex>
+      <view class="recommend-list">
+      <view wx:for="{{recommendations}}" wx:key="_id" class="recommend-item rec-card">
+        <image class="recommend-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="add-small" data-dish="{{item}}" bindtap="addDish">+</view>
+        <view class="recommend-info">
+          <text class="recommend-name">{{item.name}}</text>
+          <text class="recommend-price">¥{{item.price}}</text>
+        </view>
+      </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="list-head">
+    <text class="section-title">菜单</text>
+    <text class="muted">{{filteredDishes.length}} 道</text>
+  </view>
+
+  <view class="dish-grid">
+    <view wx:for="{{filteredDishes}}" wx:key="_id" class="dish-card glass-card">
+      <image class="dish-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="dish-body">
+        <view class="dish-meta">
+          <text class="dish-name">{{item.name}}</text>
+          <text class="dish-category">{{item.category}}</text>
+        </view>
+        <view class="dish-bottom">
+          <text class="price">¥{{item.price}}</text>
+          <view class="add-btn" data-dish="{{item}}" bindtap="addDish">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!filteredDishes.length}}" class="empty">没有搜到，换个关键词试试。</view>
+
+  <view wx:if="{{floatTip.show}}" class="float-tip" style="left: {{floatTip.x}}px; top: {{floatTip.y}}px;">+1</view>
+</view>

@@ -1,0 +1,145 @@
+.filter-card {
+  padding: 24rpx;
+}
+
+.filter-row {
+  display: flex;
+  gap: 14rpx;
+}
+
+.date-chip {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #896a62;
+  font-size: 25rpx;
+  line-height: normal;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999rpx;
+  background: #fff2ed;
+}
+
+.date-chip.active {
+  color: #ffffff;
+  background: #ff6674;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 30rpx;
+  padding-left: 28rpx;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10rpx;
+  top: 12rpx;
+  bottom: 24rpx;
+  width: 2rpx;
+  background: #ffd5cb;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -28rpx;
+  top: 34rpx;
+  width: 22rpx;
+  height: 22rpx;
+  border: 6rpx solid #fff8f4;
+  border-radius: 50%;
+  background: #ff6674;
+  box-shadow: 0 0 0 4rpx #ffd5cb;
+}
+
+.order-card {
+  padding: 26rpx;
+}
+
+.order-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.order-date {
+  color: #a38b84;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.order-title {
+  margin-top: 8rpx;
+  font-size: 31rpx;
+  line-height: 40rpx;
+  font-weight: 900;
+}
+
+.order-right {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.order-total {
+  display: block;
+  color: #ff5f66;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.expand {
+  display: block;
+  margin-top: 12rpx;
+  color: #9b7167;
+  font-size: 24rpx;
+}
+
+.order-tags {
+  margin-top: 18rpx;
+  display: flex;
+  gap: 12rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 16rpx;
+  color: #7f5e56;
+  font-size: 23rpx;
+  line-height: normal;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999rpx;
+  background: #fff2ed;
+}
+
+.tag.mood {
+  color: #ffffff;
+  background: #2f2623;
+}
+
+.order-detail {
+  margin-top: 18rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid #f1ded8;
+}
+
+.detail-row {
+  min-height: 54rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #5a4944;
+  font-size: 26rpx;
+}

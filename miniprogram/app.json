@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/cart/cart",
+    "pages/order/order",
+    "pages/stats/stats",
+    "pages/me/me",
+    "pages/dishAdmin/dishAdmin",
+    "pages/forbidden/forbidden"
+  ],
+  "window": {
+    "navigationBarTitleText": "两个人的饭点",
+    "navigationBarBackgroundColor": "#fff8f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff8f4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8c7d77",
+    "selectedColor": "#ff6f61",
+    "backgroundColor": "#fffdfb",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "菜单"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "清单"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

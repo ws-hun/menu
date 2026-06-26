@@ -1,0 +1,38 @@
+<view class="page order-page safe-bottom">
+  <view class="filter-card glass-card">
+    <view class="filter-row">
+      <view wx:for="{{dateFilters}}" wx:key="value" class="date-chip {{dateFilter === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="changeDateFilter">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{orders.length}}" class="timeline">
+    <view wx:for="{{orders}}" wx:key="_id" class="timeline-item">
+      <view class="timeline-dot"></view>
+      <view class="order-card glass-card">
+        <view class="order-main" data-id="{{item._id}}" bindtap="toggleExpand">
+          <view>
+            <text class="order-date">{{item.dateText}}</text>
+            <view class="order-title">{{item.summary}}</view>
+          </view>
+          <view class="order-right">
+            <text class="order-total">¥{{item.total}}</text>
+            <text class="expand">{{item.expanded ? "收起" : "展开"}}</text>
+          </view>
+        </view>
+        <view class="order-tags">
+          <text class="tag mood">{{item.mood}}</text>
+        </view>
+        <view wx:if="{{item.expanded}}" class="order-detail">
+          <view wx:for="{{item.items}}" wx:key="dishId" wx:for-item="dish" class="detail-row">
+            <text>{{dish.name}} × {{dish.count}}</text>
+            <text>¥{{dish.lineTotal}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    还没有记录，下一顿从菜单开始。
+  </view>
+</view>

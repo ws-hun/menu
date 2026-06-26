@@ -1,0 +1,108 @@
+.profile-card {
+  min-height: 220rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 26rpx;
+  background: linear-gradient(135deg, #ffffff, #fff0eb);
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 36rpx;
+  background: #f5ebe7;
+}
+
+.profile-main {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 38rpx;
+  font-weight: 900;
+}
+
+.role-pill {
+  width: 118rpx;
+  height: 50rpx;
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24rpx;
+  line-height: normal;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999rpx;
+  background: #2f2623;
+}
+
+.openid-card,
+.today-card,
+.manage-card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+}
+
+.label {
+  display: block;
+  color: #9b8a84;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.openid {
+  display: block;
+  margin-top: 12rpx;
+  color: #4e403b;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  word-break: break-all;
+}
+
+.today-title {
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.today-stats {
+  margin-top: 26rpx;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rpx;
+}
+
+.today-value {
+  margin-top: 10rpx;
+  color: #ff5f66;
+  font-size: 42rpx;
+  font-weight: 900;
+}
+
+.manage-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.manage-title {
+  margin-top: 10rpx;
+  color: #2f2623;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.manage-arrow {
+  color: #c69386;
+  font-size: 54rpx;
+  line-height: 54rpx;
+  font-weight: 300;
+}
+
+.menu-btn {
+  margin-top: 32rpx;
+  line-height: normal;
+}

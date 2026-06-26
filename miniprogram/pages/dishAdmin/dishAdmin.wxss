@@ -1,0 +1,116 @@
+.dish-admin-page {
+  background: linear-gradient(180deg, #fff7f2 0%, #fffaf7 100%);
+}
+
+.hero-card {
+  min-height: 168rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #2f2623 0%, #6d5148 100%);
+}
+
+.kicker {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.title {
+  margin-top: 10rpx;
+  color: #ffffff;
+  font-size: 38rpx;
+  line-height: 48rpx;
+  font-weight: 900;
+}
+
+.form-card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+}
+
+.upload-box {
+  height: 330rpx;
+  overflow: hidden;
+  border-radius: 26rpx;
+  background: #fff1ed;
+  border: 2rpx dashed #ffc8bd;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.upload-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9d756a;
+}
+
+.upload-icon {
+  width: 76rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 48rpx;
+  line-height: normal;
+  font-weight: 900;
+  text-align: center;
+  border-radius: 50%;
+  background: #f25561;
+}
+
+.upload-text {
+  margin-top: 18rpx;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.field {
+  margin-top: 26rpx;
+}
+
+.field-row {
+  display: flex;
+  gap: 18rpx;
+}
+
+.half {
+  flex: 1;
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #80665e;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.field-input,
+.picker-value {
+  height: 82rpx;
+  padding: 0 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #2f2623;
+  font-size: 28rpx;
+  line-height: normal;
+  border-radius: 20rpx;
+  background: #fff7f4;
+  border: 1rpx solid #f2d9d1;
+}
+
+.submit-btn {
+  margin-top: 34rpx;
+  line-height: normal;
+}

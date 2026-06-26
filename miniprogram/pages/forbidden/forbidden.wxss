@@ -1,0 +1,63 @@
+.forbidden-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forbidden-card {
+  width: 100%;
+  padding: 42rpx 34rpx;
+  text-align: center;
+}
+
+.lock {
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 54rpx;
+  font-weight: 900;
+  border-radius: 32rpx;
+  background: #2f2623;
+}
+
+.title {
+  font-size: 40rpx;
+  line-height: 50rpx;
+  font-weight: 900;
+}
+
+.desc {
+  margin-top: 20rpx;
+  color: #8f7c75;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}
+
+.openid-box {
+  margin: 34rpx 0;
+  padding: 24rpx;
+  text-align: left;
+  border-radius: 22rpx;
+  background: #fff2ed;
+}
+
+.label {
+  display: block;
+  color: #9b8a84;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.openid {
+  display: block;
+  margin-top: 10rpx;
+  color: #4e403b;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  word-break: break-all;
+}

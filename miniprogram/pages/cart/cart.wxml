@@ -1,0 +1,75 @@
+<view class="page cart-page safe-bottom">
+  <view class="cook-hero">
+    <view class="hero-main">
+      <text class="hero-kicker">同步给对方</text>
+      <view class="hero-title">今天想吃这些</view>
+      <view class="hero-sub">女朋友点好的菜会出现在这里，男朋友打开就能照着准备。</view>
+    </view>
+    <view class="hero-status">
+      <view class="status-count">
+        <text class="status-num">{{totalCount}}</text>
+        <text class="status-label">份待做</text>
+      </view>
+      <button wx:if="{{cart.length}}" class="clear-btn" bindtap="clearCart">清空</button>
+    </view>
+  </view>
+
+  <view class="sync-card">
+    <view class="sync-dot"></view>
+    <view class="sync-copy">
+      <view class="sync-title">共享清单自动刷新</view>
+      <view class="sync-sub">对方加菜后，这里最多 5 秒内同步更新。</view>
+    </view>
+  </view>
+
+  <view class="mood-panel">
+    <view class="panel-head">
+      <view>
+        <view class="mood-title">做好后记录心情</view>
+        <view class="mood-sub">会保存到一起吃过的记录里</view>
+      </view>
+    </view>
+    <view class="mood-row">
+      <view wx:for="{{moods}}" wx:key="*this" class="mood-chip {{mood === item ? 'active' : ''}}" data-mood="{{item}}" bindtap="selectMood">{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{groups.length}}" class="group-list">
+    <view wx:for="{{groups}}" wx:key="category" class="cart-group">
+      <view class="group-title">
+        <view class="group-name">
+          <view class="group-dot"></view>
+          <text>{{item.category}}</text>
+        </view>
+        <text class="group-sub">{{item.items.length}} 种菜</text>
+      </view>
+      <view wx:for="{{item.items}}" wx:key="_id" wx:for-item="dish" class="cart-item">
+        <image class="cart-img" src="{{dish.image}}" mode="aspectFill" />
+        <view class="cart-info">
+          <text class="cart-name">{{dish.name}}</text>
+          <text class="cart-note">准备 {{dish.count}} 份 · 参考价 ¥{{dish.price}}</text>
+        </view>
+        <view class="stepper">
+          <button class="step-btn" data-id="{{dish._id}}" bindtap="decrease">-</button>
+          <text class="count">{{dish.count}}</text>
+          <button class="step-btn plus" data-id="{{dish._id}}" bindtap="increase">+</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-icon">+</view>
+    <view class="empty-title">还没有要做的菜</view>
+    <view class="empty-sub">去菜单里点几道想吃的，对方就能在这里看到。</view>
+    <button class="empty-btn" bindtap="goMenu">去点菜</button>
+  </view>
+
+  <view class="checkout-bar">
+    <view class="checkout-copy">
+      <text class="checkout-label">{{cart.length}} 种菜品 · 参考合计</text>
+      <view class="checkout-price">¥{{total}}</view>
+    </view>
+    <button class="primary-btn checkout-btn" disabled="{{!cart.length || submitting}}" bindtap="submitOrder">{{submitting ? '记录中...' : '做好了，记录'}}</button>
+  </view>
+</view>

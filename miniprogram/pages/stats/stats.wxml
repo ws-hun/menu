@@ -1,0 +1,61 @@
+<view class="page stats-page safe-bottom">
+  <view class="dashboard-head">
+    <view>
+      <text class="head-kicker">Food Dashboard</text>
+      <view class="section-title">一起吃过的生活数据</view>
+    </view>
+  </view>
+
+  <view class="metric-grid">
+    <view class="metric-card glass-card">
+      <text class="metric-label">一起吃过</text>
+      <view class="metric-value">{{mealCount}}</view>
+      <text class="metric-unit">顿饭</text>
+    </view>
+    <view class="metric-card glass-card">
+      <text class="metric-label">平均每次</text>
+      <view class="metric-value small-value">¥{{averageSpend}}</view>
+      <text class="metric-unit">消费</text>
+    </view>
+  </view>
+
+  <view class="top-card glass-card">
+    <view class="card-head">
+      <text class="section-title">最常吃 Top 3</text>
+    </view>
+    <view wx:if="{{topDishes.length}}" class="rank-list">
+      <view wx:for="{{topDishes}}" wx:key="name" class="rank-item">
+        <view class="rank-no">{{index + 1}}</view>
+        <view class="rank-info">
+          <text class="rank-name">{{item.name}}</text>
+          <view class="rank-bar">
+            <view class="rank-fill" style="width: {{item.percent}}%;"></view>
+          </view>
+        </view>
+        <text class="rank-count">{{item.count}}次</text>
+      </view>
+    </view>
+    <view wx:else class="mini-empty">记录几顿饭后就会长出偏好。</view>
+  </view>
+
+  <view class="trend-card glass-card">
+    <view class="card-head">
+      <text class="section-title">吃饭次数趋势</text>
+      <text class="muted">近7天</text>
+    </view>
+    <view class="line-chart">
+      <view class="chart-grid">
+        <view class="grid-line"></view>
+        <view class="grid-line"></view>
+        <view class="grid-line"></view>
+      </view>
+      <view wx:for="{{lineSegments}}" wx:key="key" class="line-segment" style="left: {{item.left}}rpx; top: {{item.top}}rpx; width: {{item.width}}rpx; transform: rotate({{item.angle}}deg);"></view>
+      <view wx:for="{{trend}}" wx:key="label" class="line-point" style="left: {{item.x}}rpx; top: {{item.y}}rpx;">
+        <text class="point-count">{{item.count}}</text>
+      </view>
+    </view>
+    <view class="chart-labels">
+      <text wx:for="{{trend}}" wx:key="label">{{item.label}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,38 @@
+<view class="page me-page safe-bottom">
+  <view class="profile-card glass-card">
+    <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+    <view class="profile-main">
+      <view class="profile-name">{{user.name || "白名单用户"}}</view>
+      <view class="role-pill">{{roleText}}</view>
+    </view>
+  </view>
+
+  <view class="openid-card glass-card">
+    <text class="label">openid</text>
+    <text class="openid">{{openid}}</text>
+  </view>
+
+  <view class="today-card glass-card">
+    <view class="today-title">今天一起吃饭了吗？</view>
+    <view class="today-stats">
+      <view>
+        <text class="label">今日消费</text>
+        <view class="today-value">¥{{todayTotal}}</view>
+      </view>
+      <view>
+        <text class="label">今日记录</text>
+        <view class="today-value">{{todayCount}}顿</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="manage-card glass-card" bindtap="goDishAdmin">
+    <view>
+      <text class="label">菜单管理</text>
+      <view class="manage-title">新增菜品和图片</view>
+    </view>
+    <view class="manage-arrow">›</view>
+  </view>
+
+  <button class="primary-btn menu-btn" bindtap="goMenu">去看看菜单</button>
+</view>

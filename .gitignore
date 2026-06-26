@@ -1,0 +1,15 @@
+# WeChat DevTools local settings
+project.private.config.json
+
+# macOS
+.DS_Store
+
+# Dependencies and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build/cache output
+dist/
+coverage/

@@ -1,0 +1,103 @@
+page {
+  min-height: 100vh;
+  background: #fff8f4;
+  color: #2f2623;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+view,
+text,
+input,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  line-height: normal;
+  text-align: center;
+  font: inherit;
+  background: transparent;
+}
+
+button::after {
+  border: none;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx 40rpx;
+}
+
+.safe-bottom {
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1rpx solid rgba(255, 220, 211, 0.72);
+  border-radius: 24rpx;
+  box-shadow: 0 18rpx 42rpx rgba(168, 92, 72, 0.12);
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 30rpx;
+  color: #ffffff;
+  font-size: 30rpx;
+  line-height: normal;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #ff8f70 0%, #ff5c7a 100%);
+  box-shadow: 0 16rpx 30rpx rgba(255, 92, 122, 0.28);
+}
+
+.ghost-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+  padding: 0 28rpx;
+  color: #7b5146;
+  font-size: 28rpx;
+  line-height: normal;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999rpx;
+  background: #fff0eb;
+}
+
+.section-title {
+  font-size: 36rpx;
+  line-height: 44rpx;
+  font-weight: 800;
+  color: #2b211f;
+}
+
+.muted {
+  color: #9b8a84;
+}
+
+.price {
+  color: #ff5f66;
+  font-weight: 800;
+}
+
+.empty {
+  margin-top: 120rpx;
+  text-align: center;
+  color: #a2948d;
+  font-size: 28rpx;
+}

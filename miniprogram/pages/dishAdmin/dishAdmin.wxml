@@ -1,0 +1,45 @@
+<view class="page dish-admin-page safe-bottom">
+  <view class="hero-card glass-card">
+    <view>
+      <text class="kicker">Dish Studio</text>
+      <view class="title">添加一道想一起吃的菜</view>
+    </view>
+  </view>
+
+  <view class="form-card glass-card">
+    <view class="upload-box" bindtap="chooseImage">
+      <image wx:if="{{form.imageLocal}}" class="preview" src="{{form.imageLocal}}" mode="aspectFill" />
+      <view wx:else class="upload-placeholder">
+        <view class="upload-icon">+</view>
+        <view class="upload-text">上传菜品图片</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">菜名</text>
+      <input class="field-input" placeholder="例如：番茄鸡蛋面" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="field-row">
+      <view class="field half">
+        <text class="field-label">价格</text>
+        <input class="field-input" type="digit" placeholder="18" value="{{form.price}}" bindinput="onPriceInput" />
+      </view>
+      <view class="field half">
+        <text class="field-label">推荐权重</text>
+        <input class="field-input" type="number" placeholder="80" value="{{form.popularityScore}}" bindinput="onScoreInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{form.category}}</view>
+      </picker>
+    </view>
+
+    <button class="primary-btn submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitDish">
+      保存到菜单
+    </button>
+  </view>
+</view>
