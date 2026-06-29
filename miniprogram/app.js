@@ -6,6 +6,8 @@ App({
     openid: "",
     user: null,
     cart: [],
+    cartSyncingCount: 0,
+    cartSyncTimer: null,
     demoOrders: []
   },
 
@@ -93,8 +95,23 @@ App({
     this.globalData.cart = cart;
   },
 
-  async fetchCart() {
+  isCartSyncing() {
+    return this.globalData.cartSyncingCount > 0 || Boolean(this.globalData.cartSyncTimer);
+  },
+
+  beginCartSync() {
+    this.globalData.cartSyncingCount += 1;
+  },
+
+  endCartSync() {
+    this.globalData.cartSyncingCount = Math.max(0, this.globalData.cartSyncingCount - 1);
+  },
+
+  async fetchCart(options = {}) {
     if (this.isDemoMode()) {
+      return this.getCart();
+    }
+    if (this.isCartSyncing() && !options.force) {
       return this.getCart();
     }
 
@@ -109,24 +126,21 @@ App({
     return this.getCart();
   },
 
-  async addToCart(dish) {
+  addToCart(dish) {
+    const cart = this.addLocalCart(dish);
     if (!this.isDemoMode()) {
-      const res = await wx.cloud.callFunction({
-        name: "sharedCart",
-        data: {
-          action: "add",
-          dish
-        }
-      });
-      const result = res.result || {};
-      this.setCart(result.items || []);
-      return this.getCart();
+      this.scheduleCartSync();
     }
+    return cart;
+  },
 
+  addLocalCart(dish) {
     const cart = this.getCart().slice();
     const index = cart.findIndex((item) => item._id === dish._id);
     if (index >= 0) {
-      cart[index].count += 1;
+      cart[index] = Object.assign({}, cart[index], {
+        count: Number(cart[index].count || 0) + 1
+      });
     } else {
       cart.push({
         _id: dish._id,
@@ -141,21 +155,15 @@ App({
     return cart;
   },
 
-  async updateCartCount(id, delta) {
+  updateCartCount(id, delta) {
+    const cart = this.updateLocalCartCount(id, delta);
     if (!this.isDemoMode()) {
-      const res = await wx.cloud.callFunction({
-        name: "sharedCart",
-        data: {
-          action: "update",
-          id,
-          delta
-        }
-      });
-      const result = res.result || {};
-      this.setCart(result.items || []);
-      return this.getCart();
+      this.scheduleCartSync();
     }
+    return cart;
+  },
 
+  updateLocalCartCount(id, delta) {
     const cart = this.getCart()
       .map((item) => {
         if (item._id === id) {
@@ -170,20 +178,49 @@ App({
     return cart;
   },
 
-  async clearCart() {
-    if (!this.isDemoMode()) {
-      const res = await wx.cloud.callFunction({
-        name: "sharedCart",
-        data: {
-          action: "clear"
-        }
-      });
-      const result = res.result || {};
-      this.setCart(result.items || []);
-      return this.getCart();
-    }
-
+  clearCart() {
     this.setCart([]);
+    if (!this.isDemoMode()) {
+      this.scheduleCartSync();
+    }
     return [];
+  },
+
+  scheduleCartSync() {
+    if (this.globalData.cartSyncTimer) {
+      clearTimeout(this.globalData.cartSyncTimer);
+    }
+    this.globalData.cartSyncTimer = setTimeout(() => {
+      this.globalData.cartSyncTimer = null;
+      this.syncSharedCart({
+        action: "replace",
+        items: this.getCart()
+      });
+    }, 250);
+  },
+
+  syncSharedCart(data) {
+    this.beginCartSync();
+    wx.cloud
+      .callFunction({
+        name: "sharedCart",
+        data
+      })
+      .then((res) => {
+        const result = res.result || {};
+        if (Array.isArray(result.items)) {
+          this.setCart(result.items);
+        }
+      })
+      .catch(() => {
+        wx.showToast({
+          title: "同步失败",
+          icon: "none"
+        });
+        this.fetchCart({ force: true }).catch(() => {});
+      })
+      .finally(() => {
+        this.endCartSync();
+      });
   }
 });

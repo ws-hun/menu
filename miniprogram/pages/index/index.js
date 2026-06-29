@@ -125,22 +125,16 @@ Page({
     this.setData({ filteredDishes });
   },
 
-  async addDish(event) {
+  addDish(event) {
     const dish = event.currentTarget.dataset.dish;
-    try {
-      await app.addToCart(dish);
-      this.showFloatTip(event);
-      wx.showToast({
-        title: "已加入清单",
-        icon: "success",
-        duration: 700
-      });
-    } catch (err) {
-      wx.showToast({
-        title: "加入失败",
-        icon: "none"
-      });
-    }
+    app.addToCart(dish);
+    this.showFloatTip(event);
+    wx.vibrateShort({ type: "light" });
+    wx.showToast({
+      title: "已加入清单",
+      icon: "success",
+      duration: 500
+    });
   },
 
   showFloatTip(event) {

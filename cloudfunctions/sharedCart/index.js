@@ -23,6 +23,9 @@ exports.main = async (event = {}) => {
   if (action === "clear") {
     return saveCart([], openid, user);
   }
+  if (action === "replace") {
+    return saveCart(normalizeItems(event.items || []), openid, user);
+  }
 
   const cart = await getCart();
   return {
@@ -119,4 +122,17 @@ function updateItem(items, id, delta) {
       return item;
     })
     .filter((item) => item.count > 0);
+}
+
+function normalizeItems(items) {
+  return items
+    .filter((item) => item && item._id && Number(item.count || 0) > 0)
+    .map((item) => ({
+      _id: item._id,
+      name: item.name,
+      price: Number(item.price || 0),
+      image: item.image,
+      category: item.category,
+      count: Number(item.count || 0)
+    }));
 }

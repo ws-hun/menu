@@ -38,6 +38,10 @@ Page({
 
   async refreshCart() {
     const cart = await app.fetchCart();
+    this.applyCart(cart);
+  },
+
+  applyCart(cart) {
     const total = cart.reduce((sum, item) => sum + item.price * item.count, 0);
     const totalCount = cart.reduce((sum, item) => sum + Number(item.count || 0), 0);
     const groupMap = {};
@@ -62,7 +66,7 @@ Page({
     this.stopPolling();
     this.pollTimer = setInterval(() => {
       this.refreshCart();
-    }, 5000);
+    }, 8000);
   },
 
   stopPolling() {
@@ -72,16 +76,16 @@ Page({
     }
   },
 
-  async increase(event) {
-    await app.updateCartCount(event.currentTarget.dataset.id, 1);
+  increase(event) {
+    const cart = app.updateCartCount(event.currentTarget.dataset.id, 1);
+    this.applyCart(cart);
     wx.vibrateShort({ type: "light" });
-    this.refreshCart();
   },
 
-  async decrease(event) {
-    await app.updateCartCount(event.currentTarget.dataset.id, -1);
+  decrease(event) {
+    const cart = app.updateCartCount(event.currentTarget.dataset.id, -1);
+    this.applyCart(cart);
     wx.vibrateShort({ type: "light" });
-    this.refreshCart();
   },
 
   clearCart() {
@@ -93,8 +97,8 @@ Page({
       confirmColor: "#ff5f66",
       success: async (res) => {
         if (res.confirm) {
-          await app.clearCart();
-          this.refreshCart();
+          const cart = app.clearCart();
+          this.applyCart(cart);
         }
       }
     });
