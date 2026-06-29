@@ -4,25 +4,25 @@
 
 创建 4 个集合：
 
-- `users`：情侣白名单
 - `dishes`：菜品库
-- `orders`：订单记录
+- `orders`：吃饭记录
 - `sharedCarts`：两个人共同可见的待做饭清单
+- `users`：可选资料表，用于显示昵称和身份，不再用于访问拦截
 
 ## 权限建议
 
-开发阶段可以使用：
+为了让体验版能稳定使用，建议把写操作尽量放到云函数里：
 
-- `users`：仅创建者及管理员可读写，或自定义安全规则限制读取
-- `dishes`：所有用户可读，仅管理员可写
-- `orders`：仅创建者可读写
-- `sharedCarts`：仅创建者及管理员可读写；小程序通过 `sharedCart` 云函数读写
+- `dishes`：由 `manageDish` 云函数查询、新增、编辑、删除。
+- `sharedCarts`：由 `sharedCart` 云函数读写。
+- `orders`：当前由小程序端写入和读取，用于记录与统计。
+- `users`：可选，不配置也能进入小程序。
 
-两个人共用统计时，建议把 `orders` 设置为“仅白名单用户可读写”的自定义安全规则，或在云函数中统一读写。当前项目为了直连可运行，页面端直接读取 `orders`。
+开发阶段如果遇到数据库权限报错，可以先使用云开发控制台的默认安全规则调通；后续正式发布前再收紧权限。
 
-## users 示例
+## users 可选示例
 
-将 [users.example.json](./users.example.json) 中的 openid 替换成两个人真实 openid 后导入 `users` 集合。
+如果想让“我的”页面显示昵称和身份，可以在 `users` 集合添加记录：
 
 ```json
 {
@@ -32,9 +32,17 @@
 }
 ```
 
+`role` 可选：
+
+```text
+boyfriend / girlfriend
+```
+
+不添加 `users` 记录时，小程序会显示“体验用户”。
+
 ## dishes 示例
 
-将 [dishes.seed.jsonl](./dishes.seed.jsonl) 导入 `dishes` 集合。云开发控制台导入时通常需要 JSON Lines 格式，也就是每行一条 JSON 记录。
+可以将 [dishes.import.json](./dishes.import.json) 导入 `dishes` 集合。该文件是 JSON Lines 格式，也就是每行一条 JSON 记录。
 
 字段结构：
 
@@ -43,14 +51,48 @@
   "name": "番茄牛腩饭",
   "price": 36,
   "image": "/assets/dishes/beef-rice.png",
-  "category": "热菜",
+  "category": "主食",
   "popularityScore": 96
+}
+```
+
+菜品分类：
+
+```text
+热菜 / 凉菜 / 主食 / 汤粥 / 小吃 / 甜品饮品
+```
+
+## sharedCarts 结构
+
+`sharedCart` 云函数会维护固定文档：
+
+```text
+sharedCarts/current
+```
+
+结构示例：
+
+```json
+{
+  "items": [
+    {
+      "_id": "dish-id",
+      "name": "番茄牛腩饭",
+      "price": 36,
+      "image": "/assets/dishes/beef-rice.png",
+      "category": "主食",
+      "count": 1
+    }
+  ],
+  "updatedBy": "体验用户",
+  "updatedByOpenid": "user-openid",
+  "updateTime": "serverDate"
 }
 ```
 
 ## orders 结构
 
-订单由购物车页面提交时自动写入：
+清单页点击“做好了，记录”后写入：
 
 ```json
 {
@@ -61,7 +103,7 @@
       "name": "番茄牛腩饭",
       "price": 36,
       "image": "/assets/dishes/beef-rice.png",
-      "category": "热菜",
+      "category": "主食",
       "count": 1
     }
   ],

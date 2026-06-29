@@ -1,6 +1,15 @@
 # 情侣专属点餐 + 生活记录小程序
 
-微信原生小程序 + 微信云开发 CloudBase 项目。面向两个人使用，包含点餐、购物车、订单时间线、情侣统计看板、随机推荐和白名单权限。
+微信原生小程序 + 微信云开发 CloudBase 项目。面向两个人体验版使用，核心场景是：一方点菜，另一方看到共享做饭清单，然后完成并记录这顿饭。
+
+## 当前功能
+
+- 首页菜单：左侧菜品分类，右侧单列菜品，支持搜索、今日推荐、加菜 +1 动效。
+- 共享清单：两个人共用一份“待做饭清单”，支持数量增减、清空、完成并记录。
+- 菜单管理：在小程序内新增、编辑、删除菜品，支持上传菜品图片。
+- 订单记录：时间线展示吃过的饭，支持展开详情和时间筛选。
+- 数据统计：一起吃过多少顿、最常吃 Top 3、平均消费、近 7 天趋势图。
+- 个人中心：显示 openid、身份信息、今日消费统计和菜单管理入口。
 
 ## 项目结构
 
@@ -8,87 +17,121 @@
 .
 ├── cloudfunctions
 │   ├── login
-│   └── recommendFood
+│   ├── manageDish
+│   ├── recommendFood
+│   └── sharedCart
 ├── docs
 │   ├── database.md
+│   ├── dishes.import.json
 │   ├── dishes.seed.json
+│   ├── dishes.seed.jsonl
 │   └── users.example.json
 ├── miniprogram
 │   ├── app.js
 │   ├── app.json
 │   ├── app.wxss
-│   └── pages
-│       ├── cart
-│       ├── forbidden
-│       ├── index
-│       ├── me
-│       ├── order
-│       └── stats
+│   ├── assets
+│   ├── custom-tab-bar
+│   ├── pages
+│   │   ├── cart
+│   │   ├── dishAdmin
+│   │   ├── forbidden
+│   │   ├── index
+│   │   ├── me
+│   │   ├── order
+│   │   └── stats
+│   └── utils
 └── project.config.json
 ```
 
-## 页面
+## 页面说明
 
-- `pages/index`：智能菜单，分类筛选、搜索、今日推荐、加购 +1 动效
-- `pages/cart`：两个人共享的待做饭清单，女朋友点菜后男朋友可同步看到，支持数量增减、清空和完成记录
-- `pages/order`：订单时间线，展开详情，按时间范围筛选
-- `pages/stats`：情侣数据看板，餐数、Top 3 菜、平均消费、近 7 天趋势图
-- `pages/me`：头像、openid、情侣身份、今日消费统计
-- `pages/forbidden`：非白名单用户拒绝页
+- `pages/index`：菜单首页，分类、搜索、推荐和加菜。
+- `pages/cart`：共享待做饭清单，完成后写入记录。
+- `pages/dishAdmin`：菜品管理，新增、编辑、删除菜品。
+- `pages/order`：吃饭记录时间线。
+- `pages/stats`：情侣数据看板。
+- `pages/me`：个人中心和菜单管理入口。
+- `pages/forbidden`：保留的登录信息页，当前不再作为访问拦截页使用。
+
+## 分类
+
+菜品按做饭场景分类：
+
+```text
+热菜 / 凉菜 / 主食 / 汤粥 / 小吃 / 甜品饮品
+```
+
+旧数据兼容映射：
+
+```text
+早餐 -> 主食
+午餐 -> 主食
+晚餐 -> 热菜
+夜宵 -> 小吃
+```
 
 ## 云函数
 
-- `login`：使用 `cloud.getWXContext()` 返回 `openid`
-- `recommendFood`：从 `dishes` 集合读取菜品，按 `popularityScore` 做加权随机，返回 3 个推荐菜
-- `sharedCart`：维护两个人共同可见的“待做饭清单”，加菜、增减、清空都走云函数
+- `login`：使用 `cloud.getWXContext()` 获取 `openid`，不再做访问拦截。
+- `recommendFood`：从 `dishes` 集合按 `popularityScore` 加权随机推荐 3 个菜。
+- `sharedCart`：维护 `sharedCarts/current`，用于两个人同步待做饭清单。
+- `manageDish`：菜品管理云函数，负责查询、新增、编辑、删除 `dishes`。
+
+## 云数据库
+
+需要创建这些集合：
+
+- `dishes`：菜品库
+- `orders`：吃饭记录
+- `sharedCarts`：共享待做饭清单
+- `users`：可选资料表，用于显示昵称和身份；不再用于拦截访问
+
+详细结构见 [docs/database.md](docs/database.md)。
 
 ## 运行步骤
 
-### 本地预览
-
-当前 `miniprogram/app.js` 中 `envId` 默认为 `your-env-id`，项目会自动进入本地预览模式：菜单、推荐、订单和统计使用 `miniprogram/utils/demo.js` 的本地数据，不需要先开通云开发。适合先看 UI 和交互效果。
-
-### 云开发运行
-
 1. 用微信开发者工具导入本目录。
-2. 在 `miniprogram/app.js` 中把 `globalData.envId` 改成你的云开发环境 ID。
-3. 在开发者工具中开通云开发，并确保云函数根目录识别为 `cloudfunctions`。
-4. 右键 `cloudfunctions/login`，选择“上传并部署：云端安装依赖”。
-5. 右键 `cloudfunctions/recommendFood`，选择“上传并部署：云端安装依赖”。
-6. 在云数据库中创建 `users`、`dishes`、`orders`、`sharedCarts` 集合。
-7. 先运行小程序，进入拒绝页后复制当前 `openid`。
-8. 将两个人的 openid 写入 `users` 集合，参考 [docs/users.example.json](docs/users.example.json)。
-9. 将 [docs/dishes.seed.jsonl](docs/dishes.seed.jsonl) 导入 `dishes` 集合。
-10. 重新编译或点击拒绝页“重新检查”进入小程序。
+2. 确认 `miniprogram/app.js` 中 `globalData.envId` 是你的云开发环境 ID。
+3. 在云开发控制台创建数据库集合：`dishes`、`orders`、`sharedCarts`、`users`。
+4. 右键部署云函数，选择“上传并部署：云端安装依赖”：
+   - `cloudfunctions/login`
+   - `cloudfunctions/recommendFood`
+   - `cloudfunctions/sharedCart`
+   - `cloudfunctions/manageDish`
+5. 将 [docs/dishes.import.json](docs/dishes.import.json) 导入 `dishes` 集合，或直接在小程序“我的 -> 菜单管理”里添加菜品。
+6. 点击微信开发者工具顶部“编译”预览。
 
-## 权限逻辑
+## 体验版使用
 
-应用启动后页面调用 `app.ensureAuth()`：
+正式发布前，两个人使用体验版即可：
 
-1. 调用 `login` 云函数。
-2. 云函数用 `cloud.getWXContext()` 获取当前微信用户 `openid`。
-3. 小程序查询 `users` 集合。
-4. 查询到用户则进入业务页面，并缓存 `user` 和 `openid`。
-5. 查询不到则 `reLaunch` 到 `pages/forbidden`。
+1. 微信开发者工具点击“上传”。
+2. 打开小程序后台。
+3. 进入“管理 -> 版本管理”。
+4. 找到上传的版本，设为体验版。
+5. 在“成员管理 -> 体验成员”添加另一方微信。
+6. 扫体验版二维码使用。
 
 ## 数据流
 
-菜单页从 `dishes` 读取菜品。加菜时通过 `sharedCart` 云函数写入 `sharedCarts/current`，两个人打开“待做饭清单”都会看到同一份数据。完成做饭后，购物车页将菜品快照、总价、心情和 `type: "共享点菜"` 写入 `orders`，并清空共享清单。订单页和统计页从 `orders` 读取并在前端聚合展示。
+首页读取 `dishes` 展示菜品。点击加菜后调用 `sharedCart` 云函数写入 `sharedCarts/current`，两个人看到同一份清单。清单页点击“做好了，记录”后，将菜品快照、总价、心情和 `type: "共享点菜"` 写入 `orders`，并清空共享清单。订单页和统计页从 `orders` 读取数据并在前端聚合展示。
 
-## UI 设计说明
+菜单管理页通过 `manageDish` 云函数管理 `dishes`，图片上传到云存储，菜品记录保存图片 fileID。
 
-整体风格参考美团的信息效率、小红书的轻生活质感和 Notion dashboard 的数据面板感：
+## UI 设计
 
-- 大量使用白色卡片、暖色背景、柔和阴影和圆角，保持移动端亲和感。
-- 关键按钮使用珊瑚红到粉红的渐变，形成一致的主操作识别。
-- 首页 hero 使用食物照片，强化第一屏产品感。
-- 加购使用 `+1` 飘动动画，数量增减使用按压缩放反馈。
-- 订单记录采用时间轴 UI，强化“生活记录”属性。
-- 统计页采用指标卡、排行榜进度条和近 7 天趋势图，形成轻量数据看板。
+- 整体采用暖色背景、白色卡片、柔和阴影和圆角。
+- 首页是左侧分类 + 右侧单列菜品，更接近真实点菜体验。
+- 主操作按钮使用珊瑚红到粉红渐变。
+- 加菜有 `+1` 飘动反馈。
+- 共享清单弱化交易结算感，强调“待做饭清单”。
+- 记录页使用 timeline，统计页使用数据看板。
 
 ## 注意
 
-- 本项目不包含支付系统。
-- 本项目不接入第三方服务。
-- 示例图片为项目内置本地 PNG，正式使用可替换为云存储图片 URL。
-- 如需两个人都能看到完整共同统计，数据库权限需要允许白名单用户读取共同 `orders` 数据。
+- 不包含支付系统。
+- 不需要自建服务器。
+- 不接入第三方服务。
+- 当前体验版不做访问拦截，体验成员都可以进入。
+- 如果修改了云函数代码，必须重新上传部署对应云函数后手机端才会生效。
