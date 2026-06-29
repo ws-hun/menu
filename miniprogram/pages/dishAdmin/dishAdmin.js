@@ -98,11 +98,40 @@ Page({
       success: (res) => {
         const file = res.tempFiles && res.tempFiles[0];
         if (!file) return;
-        this.setData({
-          "form.imageLocal": file.tempFilePath,
-          "form.imageCloud": ""
+        this.cropDishImage(file.tempFilePath);
+      }
+    });
+  },
+
+  cropDishImage(path) {
+    if (typeof wx.cropImage !== "function") {
+      this.setDishImage(path);
+      wx.showToast({
+        title: "当前版本不支持裁剪",
+        icon: "none"
+      });
+      return;
+    }
+
+    wx.cropImage({
+      src: path,
+      cropScale: "1:1",
+      success: (res) => {
+        this.setDishImage(res.tempFilePath);
+      },
+      fail: () => {
+        wx.showToast({
+          title: "已取消裁剪",
+          icon: "none"
         });
       }
+    });
+  },
+
+  setDishImage(path) {
+    this.setData({
+      "form.imageLocal": path,
+      "form.imageCloud": ""
     });
   },
 
