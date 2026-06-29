@@ -137,6 +137,14 @@ Page({
     });
   },
 
+  goDishDetail(event) {
+    const id = event.currentTarget.dataset.id;
+    if (!id) return;
+    wx.navigateTo({
+      url: `/pages/dishDetail/dishDetail?id=${id}`
+    });
+  },
+
   showFloatTip(event) {
     const touch = event.touches && event.touches[0];
     const x = touch ? touch.clientX : 320;

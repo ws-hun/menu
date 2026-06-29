@@ -50,6 +50,7 @@ boyfriend / girlfriend
 {
   "name": "番茄牛腩饭",
   "price": 36,
+  "description": "番茄味浓一点，牛腩炖软，适合做一顿热乎的主食。",
   "image": "/assets/dishes/beef-rice.png",
   "category": "主食",
   "popularityScore": 96
@@ -79,6 +80,7 @@ sharedCarts/current
       "_id": "dish-id",
       "name": "番茄牛腩饭",
       "price": 36,
+      "description": "番茄味浓一点，牛腩炖软，适合做一顿热乎的主食。",
       "image": "/assets/dishes/beef-rice.png",
       "category": "主食",
       "count": 1
@@ -102,6 +104,7 @@ sharedCarts/current
       "dishId": "dish-id",
       "name": "番茄牛腩饭",
       "price": 36,
+      "description": "番茄味浓一点，牛腩炖软，适合做一顿热乎的主食。",
       "image": "/assets/dishes/beef-rice.png",
       "category": "主食",
       "count": 1

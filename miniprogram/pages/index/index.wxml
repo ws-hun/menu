@@ -56,7 +56,7 @@
     </view>
 
     <view class="dish-list">
-      <view wx:for="{{filteredDishes}}" wx:key="_id" class="dish-row glass-card">
+      <view wx:for="{{filteredDishes}}" wx:key="_id" class="dish-row glass-card" data-id="{{item._id}}" bindtap="goDishDetail">
         <image class="dish-image" src="{{item.image}}" mode="aspectFill" />
         <view class="dish-body">
           <view class="dish-meta">
@@ -65,7 +65,7 @@
           </view>
           <view class="dish-bottom">
             <text class="price">¥{{item.price}}</text>
-            <view class="add-btn" data-dish="{{item}}" bindtap="addDish">+</view>
+            <view class="add-btn" data-dish="{{item}}" catchtap="addDish">+</view>
           </view>
         </view>
       </view>

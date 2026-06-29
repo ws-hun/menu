@@ -1,0 +1,44 @@
+<view class="page detail-page safe-bottom">
+  <view wx:if="{{dish}}" class="detail-wrap">
+    <view class="image-card">
+      <image class="dish-hero" src="{{dish.image}}" mode="aspectFill" />
+      <view class="hero-tag">{{dish.category}}</view>
+    </view>
+
+    <view class="info-card glass-card">
+      <view class="title-row">
+        <view class="dish-title">{{dish.name}}</view>
+        <view class="price-pill">¥{{dish.price}}</view>
+      </view>
+      <view class="sub-line">推荐权重 {{dish.popularityScore || 80}}</view>
+
+      <view class="metric-row">
+        <view class="metric-item">
+          <text class="metric-label">分类</text>
+          <text class="metric-value">{{dish.category}}</text>
+        </view>
+        <view class="metric-item">
+          <text class="metric-label">参考价</text>
+          <text class="metric-value">¥{{dish.price}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="desc-card glass-card">
+      <view class="desc-title">菜品说明</view>
+      <view class="desc-text">{{dish.description ? dish.description : '还没有填写说明，可以在菜单管理里补充口味、做法或备注。'}}</view>
+    </view>
+
+    <view class="note-card glass-card">
+      <view class="note-title">今天想吃吗？</view>
+      <view class="note-sub">加入共享清单后，对方打开清单就能看到。</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">菜品读取中...</view>
+
+  <view class="bottom-bar">
+    <button class="ghost-btn back-btn" bindtap="goBack">返回</button>
+    <button class="primary-btn add-detail-btn" disabled="{{!dish}}" bindtap="addToCart">加入清单</button>
+  </view>
+</view>

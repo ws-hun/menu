@@ -148,6 +148,7 @@ App({
         price: Number(dish.price),
         image: dish.image,
         category: dish.category,
+        description: dish.description || "",
         count: 1
       });
     }

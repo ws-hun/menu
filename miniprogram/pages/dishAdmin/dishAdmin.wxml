@@ -11,13 +11,18 @@
       <image wx:if="{{form.imageLocal}}" class="preview" src="{{form.imageLocal}}" mode="aspectFill" />
       <view wx:else class="upload-placeholder">
         <view class="upload-icon">+</view>
-        <view class="upload-text">上传菜品图片</view>
+        <view class="upload-text">上传并裁剪菜品图片</view>
       </view>
     </view>
 
     <view class="field">
       <text class="field-label">菜名</text>
       <input class="field-input" placeholder="例如：番茄鸡蛋面" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">菜品说明</text>
+      <textarea class="field-textarea" placeholder="例如：多放番茄，少油，适合晚上一起吃" value="{{form.description}}" maxlength="120" bindinput="onDescriptionInput" />
     </view>
 
     <view class="field-row">
@@ -62,6 +67,7 @@
           <view class="admin-info">
             <text class="admin-name">{{item.name}}</text>
             <text class="admin-meta">{{item.category}} · ¥{{item.price}} · 权重 {{item.popularityScore || 80}}</text>
+            <text wx:if="{{item.description}}" class="admin-desc">{{item.description}}</text>
           </view>
           <view class="admin-actions">
             <view class="edit-btn" data-id="{{item._id}}" bindtap="startEdit">编辑</view>

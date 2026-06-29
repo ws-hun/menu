@@ -7,6 +7,7 @@ Page({
     form: {
       name: "",
       price: "",
+      description: "",
       category: "热菜",
       popularityScore: "80",
       imageLocal: "",
@@ -65,6 +66,12 @@ Page({
   onPriceInput(event) {
     this.setData({
       "form.price": event.detail.value
+    });
+  },
+
+  onDescriptionInput(event) {
+    this.setData({
+      "form.description": event.detail.value
     });
   },
 
@@ -132,6 +139,7 @@ Page({
       const data = {
         name,
         price,
+        description: form.description.trim(),
         image,
         category: form.category,
         popularityScore: popularityScore > 0 ? popularityScore : 80
@@ -183,6 +191,7 @@ Page({
       form: {
         name: dish.name || "",
         price: String(dish.price || ""),
+        description: dish.description || "",
         category: dish.category || this.data.categories[categoryIndex],
         popularityScore: String(dish.popularityScore || 80),
         imageLocal: dish.image || "",
@@ -254,6 +263,7 @@ Page({
       form: {
         name: "",
         price: "",
+        description: "",
         category: "热菜",
         popularityScore: "80",
         imageLocal: "",

@@ -1,0 +1,178 @@
+.detail-page {
+  min-height: 100vh;
+  padding-bottom: calc(170rpx + env(safe-area-inset-bottom));
+  background:
+    linear-gradient(180deg, #fff7f2 0%, #fffdfb 48%, #f7f1eb 100%);
+}
+
+.detail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.image-card {
+  position: relative;
+  height: 470rpx;
+  overflow: hidden;
+  border-radius: 32rpx;
+  box-shadow: 0 22rpx 48rpx rgba(102, 62, 52, 0.16);
+  background: #f5ebe7;
+}
+
+.dish-hero {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-tag {
+  position: absolute;
+  left: 24rpx;
+  bottom: 24rpx;
+  height: 58rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 25rpx;
+  line-height: normal;
+  font-weight: 900;
+  border-radius: 999rpx;
+  background: rgba(47, 38, 35, 0.74);
+}
+
+.info-card,
+.desc-card,
+.note-card {
+  padding: 28rpx;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.dish-title {
+  flex: 1;
+  min-width: 0;
+  color: #2f2623;
+  font-size: 42rpx;
+  line-height: 52rpx;
+  font-weight: 900;
+}
+
+.price-pill {
+  min-width: 118rpx;
+  height: 62rpx;
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 29rpx;
+  line-height: normal;
+  font-weight: 900;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #ff846f, #f25561);
+}
+
+.sub-line {
+  margin-top: 12rpx;
+  color: #9a8179;
+  font-size: 25rpx;
+  line-height: 34rpx;
+  font-weight: 700;
+}
+
+.metric-row {
+  margin-top: 24rpx;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.metric-item {
+  min-height: 118rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #fff3ef;
+}
+
+.metric-label {
+  display: block;
+  color: #9a8179;
+  font-size: 23rpx;
+  line-height: 30rpx;
+  font-weight: 800;
+}
+
+.metric-value {
+  display: block;
+  margin-top: 10rpx;
+  color: #2f2623;
+  font-size: 31rpx;
+  line-height: 38rpx;
+  font-weight: 900;
+}
+
+.note-title {
+  color: #2f2623;
+  font-size: 31rpx;
+  line-height: 40rpx;
+  font-weight: 900;
+}
+
+.desc-title {
+  color: #2f2623;
+  font-size: 31rpx;
+  line-height: 40rpx;
+  font-weight: 900;
+}
+
+.desc-text {
+  margin-top: 12rpx;
+  color: #6f5a53;
+  font-size: 27rpx;
+  line-height: 42rpx;
+  font-weight: 600;
+}
+
+.note-sub {
+  margin-top: 8rpx;
+  color: #9a8179;
+  font-size: 25rpx;
+  line-height: 36rpx;
+  font-weight: 600;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  z-index: 8;
+  min-height: 112rpx;
+  padding: 14rpx;
+  display: flex;
+  gap: 16rpx;
+  border: 1rpx solid rgba(244, 216, 207, 0.9);
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18rpx 46rpx rgba(102, 69, 57, 0.16);
+}
+
+.back-btn {
+  width: 180rpx;
+  height: 82rpx;
+  flex: 0 0 auto;
+}
+
+.add-detail-btn {
+  flex: 1;
+  height: 82rpx;
+  font-size: 29rpx;
+}

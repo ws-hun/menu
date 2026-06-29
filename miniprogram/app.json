@@ -5,6 +5,7 @@
     "pages/order/order",
     "pages/stats/stats",
     "pages/me/me",
+    "pages/dishDetail/dishDetail",
     "pages/dishAdmin/dishAdmin",
     "pages/forbidden/forbidden"
   ],

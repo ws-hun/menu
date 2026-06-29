@@ -28,7 +28,8 @@ async function listDishes() {
   return {
     dishes: (res.data || []).map((dish) =>
       Object.assign({}, dish, {
-        category: normalizeCategory(dish.category)
+        category: normalizeCategory(dish.category),
+        description: dish.description || ""
       })
     )
   };
@@ -75,6 +76,7 @@ function normalizeDish(dish) {
   return {
     name: String(dish.name || "").trim(),
     price: Number(dish.price || 0),
+    description: String(dish.description || "").trim(),
     image: dish.image || "",
     category: normalizeCategory(dish.category),
     popularityScore: Number(dish.popularityScore || 80)

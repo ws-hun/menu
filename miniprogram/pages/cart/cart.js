@@ -126,6 +126,7 @@ Page({
         price: item.price,
         image: item.image,
         category: item.category,
+        description: item.description || "",
         count: item.count
       }));
       const orderData = {

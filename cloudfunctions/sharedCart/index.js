@@ -105,6 +105,7 @@ function addItem(items, dish = {}) {
       price: Number(dish.price || 0),
       image: dish.image,
       category: dish.category,
+      description: dish.description || "",
       count: 1
     });
   }
@@ -133,6 +134,7 @@ function normalizeItems(items) {
       price: Number(item.price || 0),
       image: item.image,
       category: item.category,
+      description: item.description || "",
       count: Number(item.count || 0)
     }));
 }

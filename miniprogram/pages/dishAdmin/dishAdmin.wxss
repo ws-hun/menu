@@ -110,6 +110,18 @@
   border: 1rpx solid #f2d9d1;
 }
 
+.field-textarea {
+  width: 100%;
+  min-height: 150rpx;
+  padding: 20rpx 22rpx;
+  color: #2f2623;
+  font-size: 27rpx;
+  line-height: 38rpx;
+  border-radius: 20rpx;
+  background: #fff7f4;
+  border: 1rpx solid #f2d9d1;
+}
+
 .submit-btn {
   flex: 1;
   line-height: normal;
@@ -220,6 +232,18 @@
   font-size: 23rpx;
   line-height: 30rpx;
   font-weight: 700;
+}
+
+.admin-desc {
+  display: -webkit-box;
+  margin-top: 6rpx;
+  overflow: hidden;
+  color: #a58b83;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  font-weight: 600;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
 }
 
 .admin-actions {
