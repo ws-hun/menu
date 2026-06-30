@@ -46,6 +46,7 @@
   font-weight: 900;
 }
 
+.month-card,
 .top-card,
 .trend-card {
   margin-top: 24rpx;
@@ -56,6 +57,45 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.month-grid {
+  margin-top: 22rpx;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.month-item {
+  min-height: 126rpx;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: #fff3ef;
+}
+
+.month-item.wide {
+  grid-column: span 2;
+}
+
+.month-label {
+  display: block;
+  color: #92766e;
+  font-size: 23rpx;
+  line-height: 30rpx;
+  font-weight: 800;
+}
+
+.month-value {
+  margin-top: 12rpx;
+  color: #2f2623;
+  font-size: 40rpx;
+  line-height: 48rpx;
+  font-weight: 900;
+}
+
+.month-value.money,
+.month-value.name {
+  color: #f25561;
 }
 
 .rank-list {

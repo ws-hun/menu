@@ -23,6 +23,7 @@
           <text class="tag mood">{{item.mood}}</text>
         </view>
         <view wx:if="{{item.expanded}}" class="order-detail">
+          <image wx:if="{{item.mealImage}}" class="meal-image" src="{{item.mealImage}}" mode="aspectFill" />
           <view wx:for="{{item.items}}" wx:key="dishId" wx:for-item="dish" class="detail-row">
             <text>{{dish.name}} × {{dish.count}}</text>
             <text>¥{{dish.lineTotal}}</text>

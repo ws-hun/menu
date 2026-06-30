@@ -69,6 +69,7 @@ Page({
       total: Number(order.total || 0).toFixed(2),
       dateText: this.formatDate(order.createTime),
       summary: names + (items.length > 2 ? " 等" : ""),
+      mealImage: order.mealImage || "",
       items,
       expanded: false
     });

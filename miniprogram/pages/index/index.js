@@ -186,7 +186,11 @@ Page({
       夜宵: "小吃"
     };
     return Object.assign({}, dish, {
-      category: categoryMap[dish.category] || dish.category || "热菜"
+      category: categoryMap[dish.category] || dish.category || "热菜",
+      tags: dish.tags || [],
+      difficulty: dish.difficulty || "",
+      cookTime: dish.cookTime || "",
+      description: dish.description || ""
     });
   }
 });

@@ -88,6 +88,27 @@
   font-weight: 700;
 }
 
+.tag-row {
+  margin-top: 18rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.taste-tag {
+  height: 46rpx;
+  padding: 0 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f25561;
+  font-size: 23rpx;
+  line-height: normal;
+  font-weight: 900;
+  border-radius: 999rpx;
+  background: #fff0ed;
+}
+
 .metric-row {
   margin-top: 24rpx;
   display: grid;

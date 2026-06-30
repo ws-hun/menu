@@ -19,6 +19,27 @@
     </view>
   </view>
 
+  <view class="month-card glass-card">
+    <view class="card-head">
+      <text class="section-title">本月一起吃饭</text>
+      <text class="muted">最近 {{lastMealText}}</text>
+    </view>
+    <view class="month-grid">
+      <view class="month-item">
+        <text class="month-label">本月次数</text>
+        <view class="month-value">{{monthCount}}</view>
+      </view>
+      <view class="month-item">
+        <text class="month-label">本月消费</text>
+        <view class="month-value money">¥{{monthSpend}}</view>
+      </view>
+      <view class="month-item wide">
+        <text class="month-label">本月最常吃</text>
+        <view class="month-value name">{{monthTopName}}</view>
+      </view>
+    </view>
+  </view>
+
   <view class="top-card glass-card">
     <view class="card-head">
       <text class="section-title">最常吃 Top 3</text>

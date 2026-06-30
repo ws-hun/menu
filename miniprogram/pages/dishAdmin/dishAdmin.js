@@ -3,12 +3,17 @@ const app = getApp();
 Page({
   data: {
     categories: ["热菜", "凉菜", "主食", "汤粥", "小吃", "甜品饮品"],
+    difficultyOptions: ["简单", "普通", "麻烦"],
     categoryIndex: 0,
+    difficultyIndex: 0,
     form: {
       name: "",
       price: "",
       description: "",
       category: "热菜",
+      tags: "",
+      difficulty: "简单",
+      cookTime: "",
       popularityScore: "80",
       imageLocal: "",
       imageCloud: ""
@@ -75,6 +80,18 @@ Page({
     });
   },
 
+  onTagsInput(event) {
+    this.setData({
+      "form.tags": event.detail.value
+    });
+  },
+
+  onCookTimeInput(event) {
+    this.setData({
+      "form.cookTime": event.detail.value
+    });
+  },
+
   onScoreInput(event) {
     this.setData({
       "form.popularityScore": event.detail.value
@@ -86,6 +103,14 @@ Page({
     this.setData({
       categoryIndex: index,
       "form.category": this.data.categories[index]
+    });
+  },
+
+  onDifficultyChange(event) {
+    const index = Number(event.detail.value);
+    this.setData({
+      difficultyIndex: index,
+      "form.difficulty": this.data.difficultyOptions[index]
     });
   },
 
@@ -171,6 +196,9 @@ Page({
         description: form.description.trim(),
         image,
         category: form.category,
+        tags: this.parseTags(form.tags),
+        difficulty: form.difficulty,
+        cookTime: form.cookTime.trim(),
         popularityScore: popularityScore > 0 ? popularityScore : 80
       };
 
@@ -214,14 +242,20 @@ Page({
     const dish = this.data.dishes.find((item) => item._id === id);
     if (!dish) return;
     const categoryIndex = Math.max(0, this.data.categories.indexOf(dish.category));
+    const difficulty = dish.difficulty || "简单";
+    const difficultyIndex = Math.max(0, this.data.difficultyOptions.indexOf(difficulty));
     this.setData({
       editingId: id,
       categoryIndex,
+      difficultyIndex,
       form: {
         name: dish.name || "",
         price: String(dish.price || ""),
         description: dish.description || "",
         category: dish.category || this.data.categories[categoryIndex],
+        tags: (dish.tags || []).join("、"),
+        difficulty,
+        cookTime: dish.cookTime || "",
         popularityScore: String(dish.popularityScore || 80),
         imageLocal: dish.image || "",
         imageCloud: dish.image || ""
@@ -281,19 +315,34 @@ Page({
       夜宵: "小吃"
     };
     return Object.assign({}, dish, {
-      category: categoryMap[dish.category] || dish.category || "热菜"
+      category: categoryMap[dish.category] || dish.category || "热菜",
+      tags: dish.tags || [],
+      difficulty: dish.difficulty || "简单",
+      cookTime: dish.cookTime || ""
     });
+  },
+
+  parseTags(value) {
+    return String(value || "")
+      .split(/[、,，\s]+/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .slice(0, 6);
   },
 
   resetForm() {
     this.setData({
       categoryIndex: 0,
+      difficultyIndex: 0,
       editingId: "",
       form: {
         name: "",
         price: "",
         description: "",
         category: "热菜",
+        tags: "",
+        difficulty: "简单",
+        cookTime: "",
         popularityScore: "80",
         imageLocal: "",
         imageCloud: ""

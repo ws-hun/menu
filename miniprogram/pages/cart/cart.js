@@ -8,6 +8,8 @@ Page({
     totalCount: 0,
     mood: "开心",
     moods: ["开心", "普通", "想吃好的"],
+    mealImageLocal: "",
+    mealImageCloud: "",
     submitting: false
   },
 
@@ -110,6 +112,30 @@ Page({
     });
   },
 
+  chooseMealImage() {
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ["image"],
+      sourceType: ["album", "camera"],
+      sizeType: ["compressed"],
+      success: (res) => {
+        const file = res.tempFiles && res.tempFiles[0];
+        if (!file) return;
+        this.setData({
+          mealImageLocal: file.tempFilePath,
+          mealImageCloud: ""
+        });
+      }
+    });
+  },
+
+  removeMealImage() {
+    this.setData({
+      mealImageLocal: "",
+      mealImageCloud: ""
+    });
+  },
+
   goMenu() {
     wx.switchTab({
       url: "/pages/index/index"
@@ -127,6 +153,11 @@ Page({
         image: item.image,
         category: item.category,
         description: item.description || "",
+        tags: item.tags || [],
+        difficulty: item.difficulty || "",
+        cookTime: item.cookTime || "",
+        addedByOpenid: item.addedByOpenid || "",
+        addedByName: item.addedByName || "",
         count: item.count
       }));
       const orderData = {
@@ -135,7 +166,8 @@ Page({
         total: Number(this.data.total),
         createTime: new Date(),
         mood: this.data.mood,
-        type: "共享点菜"
+        type: "共享点菜",
+        mealImage: this.data.mealImageLocal || this.data.mealImageCloud
       };
 
       if (app.isDemoMode()) {
@@ -146,6 +178,7 @@ Page({
         );
       } else {
         const db = wx.cloud.database();
+        const mealImage = this.data.mealImageCloud || (this.data.mealImageLocal ? await this.uploadMealImage(this.data.mealImageLocal) : "");
         await db.collection("orders").add({
           data: {
             openid: app.globalData.openid,
@@ -153,11 +186,16 @@ Page({
             total: Number(this.data.total),
             createTime: db.serverDate(),
             mood: this.data.mood,
-            type: "共享点菜"
+            type: "共享点菜",
+            mealImage
           }
         });
       }
       await app.clearCart();
+      this.setData({
+        mealImageLocal: "",
+        mealImageCloud: ""
+      });
       this.refreshCart();
       wx.showToast({
         title: "已记录",
@@ -176,5 +214,17 @@ Page({
     } finally {
       this.setData({ submitting: false });
     }
+  },
+
+  uploadMealImage(path) {
+    const extMatch = path.match(/\.[a-zA-Z0-9]+$/);
+    const ext = extMatch ? extMatch[0] : ".jpg";
+    const cloudPath = `meals/${Date.now()}-${Math.floor(Math.random() * 10000)}${ext}`;
+    return wx.cloud
+      .uploadFile({
+        cloudPath,
+        filePath: path
+      })
+      .then((res) => res.fileID);
   }
 });

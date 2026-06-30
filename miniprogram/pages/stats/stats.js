@@ -4,6 +4,10 @@ Page({
   data: {
     mealCount: 0,
     averageSpend: "0.00",
+    monthCount: 0,
+    monthSpend: "0.00",
+    monthTopName: "暂无",
+    lastMealText: "暂无记录",
     topDishes: [],
     trend: [],
     lineSegments: []
@@ -36,10 +40,15 @@ Page({
       const total = orders.reduce((sum, order) => sum + Number(order.total || 0), 0);
       const mealCount = orders.length;
       const topDishes = this.calcTopDishes(orders);
+      const monthStats = this.calcMonthStats(orders);
       const trend = this.calcTrend(orders);
       this.setData({
         mealCount,
         averageSpend: mealCount ? (total / mealCount).toFixed(2) : "0.00",
+        monthCount: monthStats.count,
+        monthSpend: monthStats.spend,
+        monthTopName: monthStats.topName,
+        lastMealText: this.calcLastMealText(orders),
         topDishes,
         trend,
         lineSegments: this.calcLineSegments(trend)
@@ -47,6 +56,28 @@ Page({
     } finally {
       wx.hideLoading();
     }
+  },
+
+  calcMonthStats(orders) {
+    const now = new Date();
+    const monthOrders = orders.filter((order) => {
+      const date = order.createTime instanceof Date ? order.createTime : new Date(order.createTime);
+      return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+    });
+    const spend = monthOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+    const top = this.calcTopDishes(monthOrders)[0];
+    return {
+      count: monthOrders.length,
+      spend: spend.toFixed(2),
+      topName: top ? top.name : "暂无"
+    };
+  },
+
+  calcLastMealText(orders) {
+    if (!orders.length) return "暂无记录";
+    const sorted = orders.slice().sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime());
+    const date = sorted[0].createTime instanceof Date ? sorted[0].createTime : new Date(sorted[0].createTime);
+    return `${date.getMonth() + 1}/${date.getDate()}`;
   },
 
   calcTopDishes(orders) {

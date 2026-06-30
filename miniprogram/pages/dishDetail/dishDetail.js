@@ -68,7 +68,10 @@ Page({
     };
     return Object.assign({}, dish, {
       category: categoryMap[dish.category] || dish.category || "热菜",
-      description: dish.description || ""
+      description: dish.description || "",
+      tags: dish.tags || [],
+      difficulty: dish.difficulty || "简单",
+      cookTime: dish.cookTime || ""
     });
   }
 });

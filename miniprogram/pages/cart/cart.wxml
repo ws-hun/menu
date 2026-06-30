@@ -34,6 +34,18 @@
     </view>
   </view>
 
+  <view class="photo-panel">
+    <view class="photo-copy">
+      <view class="photo-title">成品照片</view>
+      <view class="photo-sub">做好后拍一张，记录会更有生活感。</view>
+    </view>
+    <view wx:if="{{mealImageLocal}}" class="meal-photo-wrap">
+      <image class="meal-photo" src="{{mealImageLocal}}" mode="aspectFill" bindtap="chooseMealImage" />
+      <view class="remove-photo" bindtap="removeMealImage">移除</view>
+    </view>
+    <view wx:else class="photo-upload" bindtap="chooseMealImage">上传</view>
+  </view>
+
   <view wx:if="{{groups.length}}" class="group-list">
     <view wx:for="{{groups}}" wx:key="category" class="cart-group">
       <view class="group-title">
@@ -48,6 +60,7 @@
         <view class="cart-info">
           <text class="cart-name">{{dish.name}}</text>
           <text class="cart-note">准备 {{dish.count}} 份 · 参考价 ¥{{dish.price}}</text>
+          <text class="cart-owner">{{dish.addedByName || '体验用户'}} 想吃</text>
         </view>
         <view class="stepper">
           <button class="step-btn" data-id="{{dish._id}}" bindtap="decrease">-</button>

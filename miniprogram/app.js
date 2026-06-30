@@ -149,6 +149,11 @@ App({
         image: dish.image,
         category: dish.category,
         description: dish.description || "",
+        tags: dish.tags || [],
+        difficulty: dish.difficulty || "",
+        cookTime: dish.cookTime || "",
+        addedByOpenid: this.globalData.openid || "",
+        addedByName: (this.globalData.user && this.globalData.user.name) || "体验用户",
         count: 1
       });
     }

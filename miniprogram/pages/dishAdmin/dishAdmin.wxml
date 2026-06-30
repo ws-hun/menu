@@ -25,6 +25,11 @@
       <textarea class="field-textarea" placeholder="例如：多放番茄，少油，适合晚上一起吃" value="{{form.description}}" maxlength="120" bindinput="onDescriptionInput" />
     </view>
 
+    <view class="field">
+      <text class="field-label">口味标签</text>
+      <input class="field-input" placeholder="例如：下饭、微辣、快手" value="{{form.tags}}" bindinput="onTagsInput" />
+    </view>
+
     <view class="field-row">
       <view class="field half">
         <text class="field-label">价格</text>
@@ -41,6 +46,19 @@
       <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
         <view class="picker-value">{{form.category}}</view>
       </picker>
+    </view>
+
+    <view class="field-row">
+      <view class="field half">
+        <text class="field-label">做法难度</text>
+        <picker mode="selector" range="{{difficultyOptions}}" value="{{difficultyIndex}}" bindchange="onDifficultyChange">
+          <view class="picker-value">{{form.difficulty}}</view>
+        </picker>
+      </view>
+      <view class="field half">
+        <text class="field-label">预计耗时</text>
+        <input class="field-input" placeholder="例如：30分钟" value="{{form.cookTime}}" bindinput="onCookTimeInput" />
+      </view>
     </view>
 
     <view class="form-actions">
@@ -68,6 +86,7 @@
             <text class="admin-name">{{item.name}}</text>
             <text class="admin-meta">{{item.category}} · ¥{{item.price}} · 权重 {{item.popularityScore || 80}}</text>
             <text wx:if="{{item.description}}" class="admin-desc">{{item.description}}</text>
+            <text class="admin-desc">{{item.difficulty || '简单'}} · {{item.cookTime || '未填耗时'}}</text>
           </view>
           <view class="admin-actions">
             <view class="edit-btn" data-id="{{item._id}}" bindtap="startEdit">编辑</view>

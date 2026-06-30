@@ -51,6 +51,9 @@ boyfriend / girlfriend
   "name": "番茄牛腩饭",
   "price": 36,
   "description": "番茄味浓一点，牛腩炖软，适合做一顿热乎的主食。",
+  "tags": ["下饭", "热乎", "番茄味"],
+  "difficulty": "普通",
+  "cookTime": "40分钟",
   "image": "/assets/dishes/beef-rice.png",
   "category": "主食",
   "popularityScore": 96
@@ -81,6 +84,9 @@ sharedCarts/current
       "name": "番茄牛腩饭",
       "price": 36,
       "description": "番茄味浓一点，牛腩炖软，适合做一顿热乎的主食。",
+      "tags": ["下饭", "热乎", "番茄味"],
+      "difficulty": "普通",
+      "cookTime": "40分钟",
       "image": "/assets/dishes/beef-rice.png",
       "category": "主食",
       "count": 1
@@ -105,6 +111,10 @@ sharedCarts/current
       "name": "番茄牛腩饭",
       "price": 36,
       "description": "番茄味浓一点，牛腩炖软，适合做一顿热乎的主食。",
+      "tags": ["下饭", "热乎", "番茄味"],
+      "difficulty": "普通",
+      "cookTime": "40分钟",
+      "addedByName": "体验用户",
       "image": "/assets/dishes/beef-rice.png",
       "category": "主食",
       "count": 1
@@ -113,6 +123,7 @@ sharedCarts/current
   "total": 36,
   "createTime": "serverDate",
   "mood": "开心",
+  "mealImage": "cloud://xxx/meals/xxx.jpg",
   "type": "共享点菜"
 }
 ```

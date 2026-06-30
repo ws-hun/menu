@@ -29,7 +29,10 @@ async function listDishes() {
     dishes: (res.data || []).map((dish) =>
       Object.assign({}, dish, {
         category: normalizeCategory(dish.category),
-        description: dish.description || ""
+        description: dish.description || "",
+        tags: Array.isArray(dish.tags) ? dish.tags : [],
+        difficulty: dish.difficulty || "简单",
+        cookTime: dish.cookTime || ""
       })
     )
   };
@@ -79,8 +82,22 @@ function normalizeDish(dish) {
     description: String(dish.description || "").trim(),
     image: dish.image || "",
     category: normalizeCategory(dish.category),
+    tags: normalizeTags(dish.tags),
+    difficulty: dish.difficulty || "简单",
+    cookTime: String(dish.cookTime || "").trim(),
     popularityScore: Number(dish.popularityScore || 80)
   };
+}
+
+function normalizeTags(tags) {
+  if (Array.isArray(tags)) {
+    return tags.map((item) => String(item).trim()).filter(Boolean).slice(0, 6);
+  }
+  return String(tags || "")
+    .split(/[、,，\s]+/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, 6);
 }
 
 function normalizeCategory(category) {

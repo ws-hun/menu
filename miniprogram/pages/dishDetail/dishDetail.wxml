@@ -12,6 +12,10 @@
       </view>
       <view class="sub-line">推荐权重 {{dish.popularityScore || 80}}</view>
 
+      <view wx:if="{{dish.tags.length}}" class="tag-row">
+        <text wx:for="{{dish.tags}}" wx:key="*this" class="taste-tag">{{item}}</text>
+      </view>
+
       <view class="metric-row">
         <view class="metric-item">
           <text class="metric-label">分类</text>
@@ -20,6 +24,14 @@
         <view class="metric-item">
           <text class="metric-label">参考价</text>
           <text class="metric-value">¥{{dish.price}}</text>
+        </view>
+        <view class="metric-item">
+          <text class="metric-label">难度</text>
+          <text class="metric-value">{{dish.difficulty}}</text>
+        </view>
+        <view class="metric-item">
+          <text class="metric-label">耗时</text>
+          <text class="metric-value">{{dish.cookTime || '未填写'}}</text>
         </view>
       </view>
     </view>

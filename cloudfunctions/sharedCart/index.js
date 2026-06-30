@@ -106,6 +106,11 @@ function addItem(items, dish = {}) {
       image: dish.image,
       category: dish.category,
       description: dish.description || "",
+      tags: dish.tags || [],
+      difficulty: dish.difficulty || "",
+      cookTime: dish.cookTime || "",
+      addedByOpenid: dish.addedByOpenid || "",
+      addedByName: dish.addedByName || "",
       count: 1
     });
   }
@@ -135,6 +140,11 @@ function normalizeItems(items) {
       image: item.image,
       category: item.category,
       description: item.description || "",
+      tags: item.tags || [],
+      difficulty: item.difficulty || "",
+      cookTime: item.cookTime || "",
+      addedByOpenid: item.addedByOpenid || "",
+      addedByName: item.addedByName || "",
       count: Number(item.count || 0)
     }));
 }
