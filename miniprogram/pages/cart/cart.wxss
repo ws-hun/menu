@@ -60,8 +60,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: space-between;
-  gap: 14rpx;
+  justify-content: center;
 }
 
 .status-count {
@@ -97,20 +96,20 @@
 }
 
 .clear-btn {
-  width: 150rpx;
-  height: 58rpx;
+  width: 108rpx;
+  height: 54rpx;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #9a6257;
-  font-size: 24rpx;
+  color: #f25561;
+  font-size: 23rpx;
   line-height: normal;
   font-weight: 900;
   text-align: center;
   white-space: nowrap;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: inset 0 0 0 1rpx rgba(246, 207, 194, 0.9);
+  background: #fff0ed;
 }
 
 .sync-card {

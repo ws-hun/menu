@@ -10,7 +10,6 @@
         <text class="status-num">{{totalCount}}</text>
         <text class="status-label">份待做</text>
       </view>
-      <button wx:if="{{cart.length}}" class="clear-btn" bindtap="clearCart">清空</button>
     </view>
   </view>
 
@@ -20,6 +19,7 @@
       <view class="sync-title">共享清单自动刷新</view>
       <view class="sync-sub">对方加菜后，这里最多 5 秒内同步更新。</view>
     </view>
+    <view wx:if="{{cart.length}}" class="clear-btn" bindtap="clearCart">清空</view>
   </view>
 
   <view class="mood-panel">

@@ -28,6 +28,9 @@
             <text>{{dish.name}} × {{dish.count}}</text>
             <text>¥{{dish.lineTotal}}</text>
           </view>
+          <view class="detail-actions">
+            <view class="delete-order-btn" data-id="{{item._id}}" catchtap="deleteOrder">删除这条记录</view>
+          </view>
         </view>
       </view>
     </view>

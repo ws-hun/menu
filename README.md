@@ -14,7 +14,7 @@
 
 | 吃饭记录 | 数据看板 | 菜单管理 |
 | --- | --- | --- |
-| ![吃饭记录](docs/screenshots/orders.png) | ![数据看板](docs/screenshots/stats.png) | ![菜单管理](docs/screenshots/admin.png) |
+| ![吃饭记录](docs/screenshots/order.png) | ![数据看板](docs/screenshots/stats.png) | ![菜单管理](docs/screenshots/admin.jpg) |
 
 ## 功能亮点
 

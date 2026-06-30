@@ -87,6 +87,13 @@ App({
     wx.setStorageSync("demoOrders", orders);
   },
 
+  deleteDemoOrder(id) {
+    const orders = this.getDemoOrders().filter((order) => order._id !== id);
+    this.globalData.demoOrders = orders;
+    wx.setStorageSync("demoOrders", orders);
+    return orders;
+  },
+
   getCart() {
     return this.globalData.cart || [];
   },

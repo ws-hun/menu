@@ -98,5 +98,37 @@ Page({
         : order
     );
     this.setData({ orders });
+  },
+
+  deleteOrder(event) {
+    const id = event.currentTarget.dataset.id;
+    wx.showModal({
+      title: "删除记录",
+      content: "确定删除这条吃饭记录吗？删除后统计也会同步变化。",
+      confirmText: "删除",
+      confirmColor: "#f25561",
+      success: async (res) => {
+        if (!res.confirm) return;
+        try {
+          if (app.isDemoMode()) {
+            app.deleteDemoOrder(id);
+          } else {
+            await wx.cloud.database().collection("orders").doc(id).remove();
+          }
+          this.setData({
+            orders: this.data.orders.filter((order) => order._id !== id)
+          });
+          wx.showToast({
+            title: "已删除",
+            icon: "success"
+          });
+        } catch (err) {
+          wx.showToast({
+            title: "删除失败",
+            icon: "none"
+          });
+        }
+      }
+    });
   }
 });
