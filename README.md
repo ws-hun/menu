@@ -1,33 +1,94 @@
-# 两个人的饭点
+<div align="center">
+  <img src="miniprogram/assets/hero/hero-food.png" width="520" alt="两个人的饭点">
 
-一个情侣专属的微信小程序：一方点菜，另一方看到共享做饭清单；做好后记录这顿饭，慢慢沉淀两个人一起吃过的生活数据。
+  <h1>两个人的饭点</h1>
 
-项目使用微信小程序原生开发 + 微信云开发 CloudBase，不需要自建服务器。
+  <p>
+    <strong>情侣专属的共享点菜与做饭记录微信小程序</strong>
+  </p>
+  <p>
+    <em>A cozy shared menu and cooking log for two.</em>
+  </p>
 
-## 预览
+  <p>
+    <img alt="WeChat Mini Program" src="https://img.shields.io/badge/WeChat-Mini%20Program-07C160?style=flat-square&logo=wechat&logoColor=white">
+    <img alt="CloudBase" src="https://img.shields.io/badge/CloudBase-Ready-1677FF?style=flat-square">
+    <img alt="Native" src="https://img.shields.io/badge/Native-Mini%20Program-FF6F61?style=flat-square">
+    <img alt="No Server" src="https://img.shields.io/badge/Server-Not%20Required-32B768?style=flat-square">
+    <img alt="License" src="https://img.shields.io/badge/License-Personal-6B5B95?style=flat-square">
+  </p>
 
-> 截图预留：把真实截图放到 `docs/screenshots/` 后，替换下面图片即可。
+  <p>
+    <a href="#-预览">预览</a> ·
+    <a href="#-功能亮点">功能亮点</a> ·
+    <a href="#-技术架构">技术架构</a> ·
+    <a href="#-本地导入与运行">本地运行</a> ·
+    <a href="docs/database.md">数据库文档</a>
+  </p>
+</div>
 
-| 菜单首页 | 菜品详情 | 待做饭清单 |
-| --- | --- | --- |
-| ![菜单首页](docs/screenshots/home.png) | ![菜品详情](docs/screenshots/detail.png) | ![待做饭清单](docs/screenshots/cart.png) |
+---
 
-| 吃饭记录 | 数据看板 | 菜单管理 |
-| --- | --- | --- |
-| ![吃饭记录](docs/screenshots/order.png) | ![数据看板](docs/screenshots/stats.png) | ![菜单管理](docs/screenshots/admin.jpg) |
+## ⚡ Overview
 
-## 功能亮点
+**两个人的饭点** 是一个基于微信小程序原生开发和微信云开发 CloudBase 的情侣菜单工具。一方点菜，另一方看到共享做饭清单；做好后记录这顿饭，慢慢沉淀两个人一起吃过的生活数据。
 
-- **共享做饭清单**：两个人看到同一份清单，适合“她点菜，我做饭”的场景。
-- **菜品详情**：展示大图、说明、口味标签、做法难度、预计耗时。
-- **菜单管理**：可在小程序内新增、编辑、删除菜品，支持图片裁剪和上传。
-- **即时加菜反馈**：点击加菜先本地反馈，再后台同步云端，减少等待感。
-- **谁点的**：清单中显示每道菜是谁加的。
-- **完成记录照片**：做好饭后可以上传成品图，记录页展开查看。
-- **情侣数据看板**：统计总餐数、平均消费、Top 3 菜、本月统计和近 7 天趋势。
-- **智能推荐**：结合热度和历史记录，降低最近吃过的菜权重，提高久未吃菜品的出现机会。
+它不需要自建服务器，也不依赖第三方服务，适合直接用微信开发者工具导入、部署云函数、配置体验版后给两个人使用。
 
-## 技术栈
+## ✨ 预览
+
+<table>
+  <tr>
+    <td align="center"><strong>菜单首页</strong></td>
+    <td align="center"><strong>菜品详情</strong></td>
+    <td align="center"><strong>待做饭清单</strong></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/home.png" width="260" alt="菜单首页"></td>
+    <td><img src="docs/screenshots/detail.png" width="260" alt="菜品详情"></td>
+    <td><img src="docs/screenshots/cart.png" width="260" alt="待做饭清单"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>吃饭记录</strong></td>
+    <td align="center"><strong>数据看板</strong></td>
+    <td align="center"><strong>菜单管理</strong></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/order.png" width="260" alt="吃饭记录"></td>
+    <td><img src="docs/screenshots/stats.png" width="260" alt="数据看板"></td>
+    <td><img src="docs/screenshots/admin.jpg" width="260" alt="菜单管理"></td>
+  </tr>
+</table>
+
+## 🚀 功能亮点
+
+| 模块 | 能力 |
+| --- | --- |
+| 共享清单 | 两个人看到同一份待做饭清单，适合“她点菜，我做饭”的真实场景。 |
+| 菜品详情 | 展示大图、说明、口味标签、做法难度、预计耗时和价格信息。 |
+| 菜单管理 | 可在小程序内新增、编辑、删除菜品，支持图片裁剪和上传。 |
+| 即时反馈 | 点击加菜后先本地更新，再后台同步云端，减少等待感。 |
+| 点菜身份 | 清单中显示每道菜是谁加的，两个人的选择一目了然。 |
+| 饭后记录 | 做好饭后上传成品图，沉淀每顿饭的照片、心情和总价。 |
+| 数据看板 | 统计总餐数、平均消费、Top 3 菜、本月统计和近 7 天趋势。 |
+| 智能推荐 | 结合热度和历史记录，降低最近吃过的菜权重，提高久未吃菜品的出现机会。 |
+
+## 🧱 技术架构
+
+```text
+微信小程序原生页面
+        │
+        ├── 菜单浏览 / 共享清单 / 吃饭记录 / 数据看板 / 菜单管理
+        │
+        ▼
+微信云开发 CloudBase
+        │
+        ├── 云数据库：dishes / orders / sharedCarts / users
+        ├── 云函数：login / recommendFood / sharedCart / manageDish
+        └── 云存储：菜品图、成品图
+```
+
+### 技术栈
 
 - 微信小程序原生开发
 - 微信云开发 CloudBase
@@ -36,7 +97,33 @@
 - 云存储
 - 自定义 tabBar
 
-## 页面结构
+## 📁 项目结构
+
+```text
+.
+├── cloudfunctions
+│   ├── login             获取 openid
+│   ├── manageDish        管理菜品增删改查
+│   ├── recommendFood     智能推荐菜品
+│   └── sharedCart        同步共享清单
+├── docs
+│   ├── database.md       数据库字段说明
+│   ├── dishes.import.json
+│   ├── dishes.seed.json
+│   ├── dishes.seed.jsonl
+│   └── screenshots       README 预览截图
+├── miniprogram
+│   ├── app.js
+│   ├── app.json
+│   ├── app.wxss
+│   ├── assets
+│   ├── custom-tab-bar
+│   ├── pages
+│   └── utils
+└── project.config.json
+```
+
+### 页面结构
 
 ```text
 miniprogram/pages
@@ -50,30 +137,20 @@ miniprogram/pages
 └── forbidden    登录信息页
 ```
 
-## 云函数
+## 🗄️ 数据集合
 
-```text
-cloudfunctions
-├── login          获取 openid
-├── recommendFood  智能推荐菜品
-├── sharedCart     同步共享清单
-└── manageDish     管理菜品增删改查
-```
+需要在云开发控制台创建以下集合：
 
-## 数据集合
-
-需要创建以下云数据库集合：
-
-```text
-dishes       菜品库
-orders       吃饭记录
-sharedCarts  共享待做饭清单
-users        可选资料表，用于显示昵称和身份
-```
+| 集合 | 用途 |
+| --- | --- |
+| `dishes` | 菜品库 |
+| `orders` | 吃饭记录 |
+| `sharedCarts` | 共享待做饭清单 |
+| `users` | 可选资料表，用于显示昵称和身份 |
 
 详细字段见 [docs/database.md](docs/database.md)。
 
-## 菜品分类
+### 菜品分类
 
 ```text
 热菜 / 凉菜 / 主食 / 汤粥 / 小吃 / 甜品饮品
@@ -88,7 +165,7 @@ users        可选资料表，用于显示昵称和身份
 夜宵 -> 小吃
 ```
 
-## 本地导入与运行
+## 🧭 本地导入与运行
 
 1. 使用微信开发者工具导入本项目。
 2. 确认 `miniprogram/app.js` 中的 `globalData.envId` 为你的云开发环境 ID。
@@ -103,7 +180,7 @@ users        可选资料表，用于显示昵称和身份
    - 也可以在小程序 `我的 -> 菜单管理` 中手动添加
 6. 点击微信开发者工具顶部“编译”。
 
-## 体验版使用
+## 📱 体验版使用
 
 正式发布前，两个人使用体验版即可：
 
@@ -116,7 +193,7 @@ users        可选资料表，用于显示昵称和身份
 
 当前体验版不做访问拦截，体验成员都可以进入。
 
-## 数据流
+## 🔄 数据流
 
 首页读取 `dishes` 展示菜单。点击加菜后先更新本地清单并展示反馈，再通过 `sharedCart` 云函数同步到 `sharedCarts/current`。
 
@@ -124,33 +201,7 @@ users        可选资料表，用于显示昵称和身份
 
 统计页从 `orders` 聚合数据，生成总餐数、平均消费、最常吃菜品、本月统计和近 7 天趋势。
 
-## 项目结构
-
-```text
-.
-├── cloudfunctions
-│   ├── login
-│   ├── manageDish
-│   ├── recommendFood
-│   └── sharedCart
-├── docs
-│   ├── database.md
-│   ├── dishes.import.json
-│   ├── dishes.seed.json
-│   ├── dishes.seed.jsonl
-│   └── screenshots
-├── miniprogram
-│   ├── app.js
-│   ├── app.json
-│   ├── app.wxss
-│   ├── assets
-│   ├── custom-tab-bar
-│   ├── pages
-│   └── utils
-└── project.config.json
-```
-
-## 注意事项
+## 📝 注意事项
 
 - 不包含支付系统。
 - 不需要自建服务器。
